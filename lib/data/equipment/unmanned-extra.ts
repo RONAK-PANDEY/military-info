@@ -1,0 +1,108 @@
+import type { Equipment } from "@/lib/types";
+
+const IMG = "/images/equipment/mq-9-reaper.jpg";
+const CREDIT = "Wikimedia Commons";
+
+export const unmannedExtra: Equipment[] = [
+  // INDIA (1 Future)
+  {
+    slug: "ghatak-ucav",
+    name: "DRDO Ghatak (SWiFT) Stealth UCAV",
+    category: "Unmanned systems",
+    type: "Future flying-wing stealth UCAV",
+    origin: "India",
+    manufacturer: "ADE (DRDO) / HAL",
+    introduced: "SWiFT demonstrator flown 2022; full-scale in development",
+    weight: "Not publicly confirmed",
+    description: "Autonomous flying-wing stealth uncrewed combat aerial vehicle programme preceded by the scaled SWiFT flight demonstrator.",
+    image: IMG, imageAlt: "DRDO Ghatak SWiFT flying-wing demonstrator", imageCredit: CREDIT,
+    operators: ["India (DRDO / IAF — in development)"],
+    quickFacts: [{ label: "Origin", value: "India" }, { label: "Demonstrator", value: "SWiFT (flown July 2022)" }, { label: "Status", value: "In Development (Future)" }],
+    specifications: [
+      { label: "Layout", value: "Tailless flying wing with internal weapons bay" },
+      { label: "Propulsion", value: "Dry Kaveri derivative planned for full-scale airframe" },
+    ],
+    history: "Validated autonomous tailless flight control via the 1-tonne Stealth Wing Flying Testbed (SWiFT) in Chitradurga from 2022 onward.",
+    role: "Future low-observable intelligence, suppression, and strike UCAV.",
+    variants: ["SWiFT demonstrator", "Ghatak full-scale UCAV"],
+    related: ["hal-amca", "gj-11-sharp-sword"],
+    updatedAt: "2026-12-12",
+    sources: [{ label: "DRDO – ADE", url: "https://www.drdo.gov.in/" }],
+  },
+
+  // CHINA (2 Current/Future)
+  {
+    slug: "gj-11-sharp-sword",
+    name: "Hongdu GJ-11 Sharp Sword UCAV",
+    category: "Unmanned systems",
+    type: "Flying-wing stealth UCAV",
+    origin: "China",
+    manufacturer: "Hongdu Aviation Industry Group / Shenyang",
+    introduced: "2019 (publicly displayed)",
+    weight: "Not publicly confirmed",
+    description: "Tailless flying-wing stealth uncrewed combat aircraft with internal bays, with navalised variants associated with the Type 076 carrier.",
+    image: IMG, imageAlt: "Hongdu GJ-11 Sharp Sword stealth UCAV", imageCredit: CREDIT,
+    operators: ["China (PLAAF & PLA Navy trials)"],
+    quickFacts: [{ label: "Origin", value: "China" }, { label: "Layout", value: "Flying wing" }, { label: "Status", value: "Active / Naval Integration" }],
+    specifications: [
+      { label: "Features", value: "Dorsal stealth air intake, serrated exhaust, twin internal bays" },
+      { label: "Naval derivative", value: "GJ-21 / carrier-adapted variant for Type 076 Sichuan" },
+    ],
+    history: "First flown as the Sharp Sword demonstrator in 2013 and paraded in Beijing in 2019; mockups and test airframes have been linked to the Type 076 Sichuan.",
+    role: "Stealthy reconnaissance, electronic attack, and naval strike.",
+    variants: ["GJ-11", "Naval GJ-11/GJ-21"],
+    related: ["type-076-sichuan", "ghatak-ucav"],
+    updatedAt: "2026-12-12",
+    sources: [{ label: "US DoD", url: "https://www.defense.gov/" }],
+  },
+  {
+    slug: "bzk-005-uav",
+    name: "BZK-005 Giant Eagle Maritime UAV",
+    category: "Unmanned systems",
+    type: "Long-range maritime reconnaissance UAV",
+    origin: "China",
+    manufacturer: "Harbin / Beihang University",
+    introduced: "2006 (unveiled); active 2010s–",
+    weight: "Approx. 1,250 kg (max takeoff weight)",
+    description: "Twin-boom pusher-propeller reconnaissance drone widely operated by the PLA Navy and Air Force over the East and South China Seas.",
+    image: IMG, imageAlt: "BZK-005 maritime reconnaissance UAV", imageCredit: CREDIT,
+    operators: ["China (PLA Navy & PLAAF)"],
+    quickFacts: [{ label: "Origin", value: "China" }, { label: "Endurance", value: "40 hours (reported)" }, { label: "Status", value: "Active" }],
+    specifications: [
+      { label: "Wingspan", value: "Approx. 20 m" },
+      { label: "Service ceiling", value: "8,000 m" },
+    ],
+    history: "Frequently tracked conducting long-endurance maritime surveillance around the Ryukyu Islands and South China Sea.",
+    role: "Long-endurance maritime surveillance and communications relay.",
+    variants: ["BZK-005", "BZK-005C"],
+    related: ["wz-7-soaring-dragon", "drishti-10-starliner"],
+    updatedAt: "2026-12-12",
+    sources: [{ label: "IISS", url: "https://www.iiss.org/" }],
+  },
+
+  // UNITED STATES (1 Future)
+  {
+    slug: "xq-58a-valkyrie",
+    name: "XQ-58A Valkyrie & Collaborative Combat Aircraft",
+    category: "Unmanned systems",
+    type: "Future loyal-wingman / CCA UAV",
+    origin: "United States",
+    manufacturer: "Kratos / General Atomics / Anduril (CCA)",
+    introduced: "2019 (XQ-58A first flight); CCA fielding late 2020s",
+    weight: "Approx. 2,700 kg (max takeoff weight, XQ-58A)",
+    description: "Runway-independent low-observable uncrewed jet and broader USAF/USN Collaborative Combat Aircraft (CCA) programme.",
+    image: IMG, imageAlt: "XQ-58A Valkyrie uncrewed combat aircraft", imageCredit: CREDIT,
+    operators: ["United States (USAF & USMC testing)"],
+    quickFacts: [{ label: "Origin", value: "United States" }, { label: "Status", value: "Testing / Future CCA" }, { label: "Launch", value: "Rocket-assisted rail or runway" }],
+    specifications: [
+      { label: "Range", value: "Approx. 5,500 km (3,000 nmi)" },
+      { label: "CCA primes", value: "General Atomics (YFQ-42A) & Anduril (YFQ-44A) selected for Increment 1" },
+    ],
+    history: "Pioneered low-cost attritable jet-drone concepts before feeding into the USAF Collaborative Combat Aircraft programme.",
+    role: "Autonomous/supervised teammate extending sensor and payload reach for F-35 and NGAD.",
+    variants: ["XQ-58A Valkyrie", "USAF CCA Increment 1"],
+    related: ["ngad-fighter", "f-35-lightning-ii"],
+    updatedAt: "2026-12-12",
+    sources: [{ label: "US Air Force", url: "https://www.af.mil/" }],
+  },
+];

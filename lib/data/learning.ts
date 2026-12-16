@@ -32,6 +32,99 @@ function makeLessons(
 
 export const courseTracks: CourseTrack[] = [
   {
+    slug: "military-operations",
+    title: "Military operations and joint forces",
+    desc: "Connect air, land, naval, space and information operations in simple, safe frameworks.",
+    level: "Intermediate",
+    time: "6 lessons",
+    lessons: makeLessons("ops", [
+      {
+        title: "The Operational Planning Cycle",
+        duration: "6 min",
+        summary: "How strategic intent becomes missions, tasks, resources and measurable effects.",
+        body: [
+          "Operational planning begins with a political objective, an assessment of the operating environment and clearly stated limitations.",
+          "Joint planners translate that guidance into missions, required capabilities, logistics and a plan for review as conditions change."
+        ],
+        keyPoints: ["Objectives should be measurable and politically bounded", "Plans require branches for incomplete or misleading information"],
+        question: "What should a strong operational objective include?",
+        options: ["A clear desired effect, measurable outcome and defined limits", "Only a platform and a speed", "No civilian or diplomatic considerations"],
+        correctIndex: 0,
+        explanation: "Useful objectives connect a desired effect to measurable evidence and acceptable constraints.",
+      },
+      {
+        title: "Joint Air, Land and Maritime Operations",
+        duration: "6 min",
+        summary: "How different services contribute unique capabilities to one campaign.",
+        body: [
+          "Armies provide persistence and control; navies secure mobility and sea access; air forces provide rapid reach and sensor coverage.",
+          "Jointness means these capabilities share common intelligence, communications and deconfliction rules."
+        ],
+        keyPoints: ["A shared picture reduces friendly-fire and duplication", "Interoperability depends on doctrine, radios and procedures"],
+        question: "Why is shared situational awareness important in joint operations?",
+        options: ["It helps multiple services coordinate safely and avoid duplicated or conflicting actions", "It removes the need for logistics", "It replaces political leadership"],
+        correctIndex: 0,
+        explanation: "Shared information, command relationships and deconfliction procedures are essential to joint action.",
+      },
+      {
+        title: "Space and Satellite Support",
+        duration: "5 min",
+        summary: "How navigation, weather, communications and ISR support everyday operations.",
+        body: [
+          "Satellites provide positioning, timing, communications, weather and imagery from an extremely large operating area.",
+          "Operational plans need backup procedures when jamming, interference or orbital outages reduce satellite support."
+        ],
+        keyPoints: ["PNT, ISR and communications are distributed services", "Resilience requires terrestrial alternatives and degraded-mode training"],
+        question: "What is the purpose of degraded-mode planning?",
+        options: ["To maintain essential functions when satellite or communications support fails", "To increase fuel consumption", "To eliminate all satellites"],
+        correctIndex: 0,
+        explanation: "Degraded-mode procedures allow operators to continue safely when primary space or network services are unavailable.",
+      },
+      {
+        title: "Logistics and Sustainment",
+        duration: "6 min",
+        summary: "Why fuel, ammunition, spares, maintenance and transport determine endurance.",
+        body: [
+          "Platforms are only as persistent as their maintenance, fuel, munition, medical and parts supply chains.",
+          "Strategic airlift and sealift connect dispersed industrial bases to expeditionary or disaster-response locations."
+        ],
+        keyPoints: ["Readiness includes maintenance data and skilled technicians", "Ports and transport nodes are critical infrastructure"],
+        question: "Which factor most directly limits sustained activity by advanced forces?",
+        options: ["Access to reliable maintenance, fuel and supply chains", "A lack of social-media accounts", "Unlimited ammunition stocks"],
+        correctIndex: 0,
+        explanation: "Complex equipment needs continuous logistics and maintenance to remain available.",
+      },
+      {
+        title: "Civilian Protection and IHL",
+        duration: "6 min",
+        summary: "How distinction, proportionality and humanitarian access shape responsible planning.",
+        body: [
+          "International humanitarian law requires parties to distinguish civilians from combatants and take feasible precautions.",
+          "Humanitarian corridors, medical neutrality and civilian casualty assessments are practical components of responsible operations."
+        ],
+        keyPoints: ["Civilian harm can have lasting strategic consequences", "Independent reporting and correction processes are essential"],
+        question: "Which IHL principle limits foreseeable harm to civilians?",
+        options: ["Proportionality", "Maximum output", "Radio silence"],
+        correctIndex: 0,
+        explanation: "Proportionality prohibits attacks that are expected to cause excessive incidental harm relative to a concrete military advantage.",
+      },
+      {
+        title: "Exercise, Red-Team and After-Action Review",
+        duration: "5 min",
+        summary: "How rehearsals reveal weaknesses before real-world systems are stressed.",
+        body: [
+          "Exercises test people, data, communications and fallback procedures under controlled uncertainty.",
+          "Red teams challenge assumptions, while after-action reviews convert mistakes into verified corrections."
+        ],
+        keyPoints: ["Exercises should include failure injection", "Blame-free learning improves reporting and correction"],
+        question: "What makes an after-action review useful?",
+        options: ["It identifies evidence-based corrections and assigns follow-up responsibility", "It guarantees no future mistakes", "It hides poor decisions"],
+        correctIndex: 0,
+        explanation: "A strong review separates facts from assumptions and creates owners and deadlines for corrective actions.",
+      },
+    ]),
+  },
+  {
     slug: "military-technology",
     title: "Military technology, simply explained",
     desc: "Visual explainers for radar, propulsion, satellites, sensors and communications.",

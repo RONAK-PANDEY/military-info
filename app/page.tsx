@@ -1,18 +1,20 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Bot, Globe2, Search, ShieldCheck, Sparkles, Swords, Waves, Zap } from "lucide-react";
-import { categories, countries, equipment, scenarios } from "@/lib/data";
+import { articles, categories, countries, courseTracks, equipment, scenarios } from "@/lib/data";
 import { CountryCard, EquipmentCard, ScenarioCard } from "@/components/Cards";
 import { WhatsNewSection } from "@/components/WhatsNewSection";
 
 export default function HomePage() {
+  const lessonCount = courseTracks.reduce((total, track) => total + track.lessons.length, 0);
+
   return <>
     <section className="hero-shell">
       <div className="hero-backdrop"/>
       <div className="hero-content">
         <div className="hero-eyebrow"><span className="live-dot"/> AN INTERACTIVE KNOWLEDGE PLATFORM <span className="eyebrow-line"/></div>
-        <h1>Understand the forces<br/><em>shaping our world.</em></h1>
-        <p>Explore military technology, discover every country's story, understand global affairs and learn how decisions can shape international security.</p>
-        <form action="/explore" className="hero-search"><Search size={19}/><input name="q" placeholder="Search aircraft, countries, ships, technologies..."/><button type="submit">Explore atlas <ArrowRight size={16}/></button></form>
+        <h1>Make sense of<br/><em>a changing world.</em></h1>
+        <p>Read about military technology, countries, history and global affairs in one place, with the context and source limits kept visible.</p>
+        <form action="/explore" className="hero-search"><Search size={19} aria-hidden="true"/><label className="sr-only" htmlFor="atlas-search">Search the Global Defence Atlas</label><input id="atlas-search" name="q" placeholder="Try “aircraft carrier” or “India”"/><button type="submit">Search the atlas <ArrowRight size={16} aria-hidden="true"/></button></form>
         <div className="hero-quicklinks"><span>Popular:</span><Link href="/countries">Know your country</Link><Link href="/simulation">Crisis simulations</Link><Link href="/future-warfare">AI & robotics</Link></div>
       </div>
       <div className="hero-stamp"><Globe2 size={17}/><span>GLOBAL<br/>PERSPECTIVE</span></div>
@@ -20,8 +22,15 @@ export default function HomePage() {
     </section>
 
     <section className="section-block intro-block">
-      <div className="intro-lead"><div className="section-kicker">THE KNOWLEDGE ATLAS</div><h2>One place to explore<br/><span>the bigger picture.</span></h2></div>
-      <div className="intro-copy"><p>More than a catalogue. Connect equipment to the country that develops it, the history that shaped it and the technology behind it.</p><Link href="/explore" className="text-link">Explore all topics <ArrowUpRight size={16}/></Link></div>
+      <div class="intro-lead"><div className="section-kicker">THE KNOWLEDGE ATLAS</div><h2>Follow a subject.<br/><span>See the wider context.</span></h2></div>
+      <div className="intro-copy"><p>Start with a platform, country or idea. Move through its history, capabilities, institutions and wider geopolitical setting without losing the thread.</p><Link href="/explore" className="text-link">Browse the reference library <ArrowUpRight size={16}/></Link></div>
+    </section>
+
+    <section className="atlas-stat-grid section-block" aria-label="Atlas overview">
+      <div className="atlas-stat"><strong>{equipment.length}+</strong><span>Verified equipment profiles</span></div>
+      <div className="atlas-stat"><strong>{countries.length}</strong><span>Deep country profiles</span></div>
+      <div className="atlas-stat"><strong>{articles.length}</strong><span>Geopolitical &amp; historical briefs</span></div>
+      <div className="atlas-stat"><strong>{lessonCount}</strong><span>Interactive learning lessons</span></div>
     </section>
 
     <WhatsNewSection />
@@ -33,7 +42,7 @@ export default function HomePage() {
 
     <section className="country-feature section-block">
       <div className="country-feature-bg"/>
-      <div className="country-feature-content"><div className="section-kicker light-kicker">YOUR WORLD, UNDERSTOOD</div><div className="country-feature-title"><h2>Know your<br/><em>country.</em></h2><span className="country-feature-icon"><Globe2 size={34}/></span></div><p>Choose a nation and explore its geography, history, people, government, economy, armed forces, defence industry and international relationships.</p><Link href="/countries" className="light-button">Explore country profiles <ArrowRight size={16}/></Link><div className="country-tags"><span>GEOGRAPHY</span><span>HISTORY</span><span>ECONOMY</span><span>DEFENCE</span><span>DIPLOMACY</span></div></div>
+      <div className="country-feature-content"><div className="section-kicker light-kicker">COUNTRIES, IN CONTEXT</div><div className="country-feature-title"><h2>Know the place.<br/><em>Understand the choices.</em></h2><span className="country-feature-icon"><Globe2 size={34}/></span></div><p>Look at geography, institutions, society, industry and the armed forces together—then use the source links to check reporting dates and original figures.</p><Link href="/countries" className="light-button">Browse country profiles <ArrowRight size={16}/></Link><div className="country-tags"><span>GEOGRAPHY</span><span>HISTORY</span><span>ECONOMY</span><span>DEFENCE</span><span>DIPLOMACY</span></div></div>
       <div className="country-feature-side"><div className="mini-world"><div className="mini-world-grid"/><div className="mini-world-dot dot-one"/><div className="mini-world-dot dot-two"/><div className="mini-world-dot dot-three"/><div className="mini-world-label">COUNTRY<br/>EXPLORER</div></div><div className="country-feature-caption"><strong>{countries.length} country profiles</strong><span>Starter reference library · more can be added</span></div></div>
     </section>
 
@@ -48,7 +57,7 @@ export default function HomePage() {
     </section>
 
     <section className="simulation-feature section-block">
-      <div className="simulation-feature-head"><div><div className="section-kicker light-kicker">THINK UNDER PRESSURE</div><h2>Small decisions.<br/><em>Global consequences.</em></h2><p>Step into fictional crisis scenarios. Review uncertain information, make decisions and see how consequences ripple across diplomacy, public trust, infrastructure and human safety.</p><Link href="/simulation" className="light-button">Enter simulation lab <ArrowRight size={16}/></Link></div><div className="sim-orbit"><div className="orbit-ring ring-a"/><div className="orbit-ring ring-b"/><div className="orbit-center"><Globe2 size={48}/><span>GLOBAL<br/>SYSTEMS</span></div><span className="orbit-node node-a"><Swords size={17}/></span><span className="orbit-node node-b"><Zap size={17}/></span><span className="orbit-node node-c"><Waves size={17}/></span></div></div>
+      <div className="simulation-feature-head"><div><div className="section-kicker light-kicker">TEST YOUR REASONING</div><h2>Ask what could happen.<br/><em>Check what changed.</em></h2><p>Work through fictional crises where incomplete information, public pressure and international coordination shape each decision. No choice is presented as a real-world forecast.</p><Link href="/simulation" className="light-button">Open the scenarios <ArrowRight size={16}/></Link></div><div className="sim-orbit"><div className="orbit-ring ring-a"/><div className="orbit-ring ring-b"/><div className="orbit-center"><Globe2 size={48}/><span>GLOBAL<br/>SYSTEMS</span></div><span className="orbit-node node-a"><Swords size={17}/></span><span className="orbit-node node-b"><Zap size={17}/></span><span className="orbit-node node-c"><Waves size={17}/></span></div></div>
       <div className="simulation-mini-grid">{scenarios.slice(0,3).map((s)=><Link href={`/simulation/${s.slug}`} key={s.slug}><span>{s.category}</span><strong>{s.title}</strong><ArrowUpRight size={16}/></Link>)}</div>
     </section>
 

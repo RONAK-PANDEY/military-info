@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { Search, ArrowLeftRight } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { Search, ArrowLeftRight, RotateCcw } from "lucide-react";
 import { countries } from "@/lib/data";
 import { CountryCard } from "@/components/Cards";
 
@@ -10,6 +10,29 @@ export default function CountryExplorer() {
   const [first, setFirst] = useState("india");
   const [second, setSecond] = useState("china");
   const [third, setThird] = useState("united-states");
+
+  useEffect(() => {
+    try {
+      const stored = window.localStorage.getItem("atlas-country-comparison");
+      if (!stored) return;
+      const saved = JSON.parse(stored) as { first?: string; second?: string; third?: string };
+      if (saved.first) setFirst(saved.first);
+      if (saved.second) setSecond(saved.second);
+      if (saved.third) setThird(saved.third);
+    } catch {
+      window.localStorage.removeItem("atlas-country-comparison");
+    }
+  }, []);
+
+  useEffect(() => {
+    window.localStorage.setItem("atlas-country-comparison", JSON.stringify({ first, second, third }));
+  }, [first, second, third]);
+
+  function resetComparison() {
+    setFirst("india");
+    setSecond("china");
+    setThird("united-states");
+  }
 
   const visible = useMemo(
     () =>
@@ -52,6 +75,9 @@ export default function CountryExplorer() {
           A descriptive comparison of geography, governance, economy, and defence context across the
           three core atlas nations.
         </p>
+        <button type="button" className="comparison-reset" onClick={resetComparison}>
+          <RotateCcw size={14} /> Reset comparison
+        </button>
 
         <div className="compare-selects three-col">
           <label>

@@ -1,5 +1,8 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Bookmark, CheckCircle2 } from "lucide-react";
 import type { Article } from "@/lib/types";
 import { countries } from "@/lib/data";
 
@@ -13,9 +16,51 @@ export default function ArticleDetailView({
   backLabel: string;
 }) {
   const linkedCountries = countries.filter((c) => article.relatedCountries.includes(c.slug));
+  const [bookmarked, setBookmarked] = useState(false);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(window.localStorage.getItem("atlas-bookmarks") || "[]") as string[];
+      setBookmarked(saved.includes(article.slug));
+    } catch {
+      window.localStorage.removeItem("atlas-bookmarks");
+      setBookmarked(false);
+    }
+  }, [article.slug]);
+
+  useEffect(() => {
+    const updateProgress = () => {
+      const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const nextProgress = documentHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / documentHeight) * 100)) : 100;
+      setProgress(nextProgress);
+    };
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    return () => {
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, []);
+
+  function toggleBookmark() {
+    let saved: string[] = [];
+    try {
+      saved = JSON.parse(window.localStorage.getItem("atlas-bookmarks") || "[]") as string[];
+    } catch {
+      saved = [];
+    }
+    const next = saved.includes(article.slug)
+      ? saved.filter((slug) => slug !== article.slug)
+      : [...saved, article.slug];
+    window.localStorage.setItem("atlas-bookmarks", JSON.stringify(next));
+    setBookmarked(next.includes(article.slug));
+  }
 
   return (
     <>
+      <div className="reading-progress" aria-hidden="true"><span style={{ width: `${progress}%` }}/></div>
       <div className="detail-topline">
         <Link href={backHref}>
           <ArrowLeft size={15} /> {backLabel}
@@ -35,6 +80,10 @@ export default function ArticleDetailView({
           <span className="country-date">
             {article.readTime} · Updated {article.updatedAt}
           </span>
+          <button type="button" className={`article-bookmark ${bookmarked ? "saved" : ""}`} onClick={toggleBookmark} aria-pressed={bookmarked}>
+            <Bookmark size={16} fill={bookmarked ? "currentColor" : "none"} />
+            {bookmarked ? "Saved" : "Save article"}
+          </button>
         </div>
       </section>
 

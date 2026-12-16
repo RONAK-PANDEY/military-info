@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { ArrowUpRight, BookOpen, BrainCircuit, GraduationCap, MessageCircle, Search } from "lucide-react";
-import { learningTopics } from "@/lib/data";
+import { courseTracks, learningTopics } from "@/lib/data";
 
 export default function LearningPage() {
+  const lessonCount = courseTracks.reduce((total, track) => total + track.lessons.length, 0);
+
   return (
     <>
       <section className="learning-hero page-hero">
@@ -14,7 +16,7 @@ export default function LearningPage() {
         </h1>
         <p>
           Start with a simple explanation, explore the visual, then test your understanding across
-          37 structured lessons.
+          {lessonCount} structured lessons.
         </p>
         <a href="#courses" className="light-button">
           Browse learning paths <ArrowUpRight size={16} />

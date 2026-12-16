@@ -3,5 +3,13 @@ import Footer from "@/components/Footer";
 import ChatWidget from "@/components/ChatWidget";
 
 export default function LayoutShell({ children }: { children: React.ReactNode }) {
-  return <><SiteHeader/><main className="page-main">{children}</main><Footer/><ChatWidget/></>;
+  return (
+    <>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
+      <SiteHeader />
+      <main id="main-content" className="page-main" tabIndex={-1}>{children}</main>
+      <Footer />
+      <ChatWidget />
+    </>
+  );
 }

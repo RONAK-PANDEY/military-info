@@ -1,11 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { Search, SlidersHorizontal, X, Globe2 } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Bookmark, Search, SlidersHorizontal, X, Globe2, RotateCcw } from "lucide-react";
 import { countries, equipment } from "@/lib/data";
 import { CountryCard, EquipmentCard } from "@/components/Cards";
 
 const PAGE_SIZE = 24;
+type SavedSearch = { id: string; query: string; category: string; origin: string };
 
 export default function ExploreBrowser({
   initialQuery = "",
@@ -18,6 +19,79 @@ export default function ExploreBrowser({
   const [category, setCategory] = useState(initialCategory);
   const [originFilter, setOriginFilter] = useState("All");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const [savedSearches, setSavedSearches] = useState<SavedSearch[]>([]);
+  const [saveMessage, setSaveMessage] = useState("");
+
+  useEffect(() => {
+    try {
+      const stored = window.localStorage.getItem("atlas-saved-searches");
+      if (stored) setSavedSearches(JSON.parse(stored) as SavedSearch[]);
+    } catch {
+      setSavedSearches([]);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!saveMessage) return;
+    const timeout = window.setTimeout(() => setSaveMessage(""), 2600);
+    return () => window.clearTimeout(timeout);
+  }, [saveMessage]);
+
+  function persistSavedSearches(next: SavedSearch[]) {
+    setSavedSearches(next);
+    window.localStorage.setItem("atlas-saved-searches", JSON.stringify(next));
+  }
+
+  function saveSearch() {
+    if (!query.trim() && category === "All" && originFilter === "All") {
+      setSaveMessage("Set a keyword or filter before saving.");
+      return;
+    }
+    const duplicate = savedSearches.some((item) =>
+      item.query === query.trim() && item.category === category && item.origin === originFilter
+    );
+    if (duplicate) {
+      setSaveMessage("This search is already saved.");
+      return;
+    }
+    const next = [
+      ...savedSearches,
+      {
+        id: `${Date.now()}-${savedSearches.length}`,
+        query: query.trim(),
+        category,
+        origin: originFilter,
+      },
+    ].slice(-8);
+    persistSavedSearches(next);
+    setSaveMessage("Search saved.");
+  }
+
+  function restoreSearch(item: SavedSearch) {
+    setQuery(item.query);
+    setCategory(item.category);
+    setOriginFilter(item.origin);
+    setVisibleCount(PAGE_SIZE);
+  }
+
+  function removeSavedSearch(id: string) {
+    persistSavedSearches(savedSearches.filter((item) => item.id !== id));
+  }
+
+  useEffect(() => {
+    const focusSearch = (event: KeyboardEvent) => {
+      if (event.key === "/" && !event.metaKey && !event.ctrlKey && !event.altKey) {
+        const target = event.target as HTMLElement;
+        if (target.tagName !== "INPUT" && target.tagName !== "TEXTAREA" && !target.isContentEditable) {
+          event.preventDefault();
+          searchRef.current?.focus();
+        }
+      }
+    };
+    window.addEventListener("keydown", focusSearch);
+    return () => window.removeEventListener("keydown", focusSearch);
+  }, []);
 
   const categories = ["All", ...Array.from(new Set(equipment.map((item) => item.category)))];
   const originOptions = ["All", "United States", "China", "India", "International"];
@@ -96,6 +170,7 @@ export default function ExploreBrowser({
         <div className="search-field">
           <Search size={17} />
           <input
+            ref={searchRef}
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -138,10 +213,29 @@ export default function ExploreBrowser({
           </select>
         </div>
         {(query || category !== "All" || originFilter !== "All") && (
-          <button className="clear-filter" onClick={resetFilters}>
+          <button type="button" className="clear-filter" onClick={resetFilters}>
             <X size={15} /> Clear
           </button>
         )}
+        <button type="button" className="save-search-button" onClick={saveSearch}>
+          <Bookmark size={15} /> Save search
+        </button>
+      </div>
+
+      <div className="saved-search-row" aria-live="polite">
+        {savedSearches.length > 0 && <span>Saved searches</span>}
+        {savedSearches.map((item) => (
+          <div className="saved-search-chip" key={item.id}>
+            <button type="button" onClick={() => restoreSearch(item)}>
+              <RotateCcw size={13} />
+              {item.query || item.category !== "All" ? item.query || item.category : `Origin: ${item.origin}`}
+            </button>
+            <button type="button" className="saved-search-remove" onClick={() => removeSavedSearch(item.id)} aria-label="Remove saved search">
+              <X size={12} />
+            </button>
+          </div>
+        ))}
+        {saveMessage && <strong className="save-search-message">{saveMessage}</strong>}
       </div>
 
       <div className="result-caption">

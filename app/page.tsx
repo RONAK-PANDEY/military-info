@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Bot, Globe2, Search, ShieldCheck, Sparkles, Swords, Waves, Zap } from "lucide-react";
 import { categories, countries, equipment, scenarios } from "@/lib/data";
 import { CountryCard, EquipmentCard, ScenarioCard } from "@/components/Cards";
+import { WhatsNewSection } from "@/components/WhatsNewSection";
 
 export default function HomePage() {
   return <>
@@ -22,6 +23,8 @@ export default function HomePage() {
       <div className="intro-lead"><div className="section-kicker">THE KNOWLEDGE ATLAS</div><h2>One place to explore<br/><span>the bigger picture.</span></h2></div>
       <div className="intro-copy"><p>More than a catalogue. Connect equipment to the country that develops it, the history that shaped it and the technology behind it.</p><Link href="/explore" className="text-link">Explore all topics <ArrowUpRight size={16}/></Link></div>
     </section>
+
+    <WhatsNewSection />
 
     <section className="section-block">
       <div className="section-heading"><div><div className="section-kicker">EXPLORE THE ATLAS</div><h2>Browse by domain</h2><p>Start with a subject. Follow the connections wherever they lead.</p></div><Link href="/explore" className="secondary-link">All categories <ArrowRight size={15}/></Link></div>

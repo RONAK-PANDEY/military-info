@@ -408,4 +408,207 @@ export const articles: Article[] = [
     updatedAt: "2026-12-12",
     sources: [{ label: "C2PA – Content Provenance", url: "https://c2pa.org/" }],
   },
+  {
+    slug: "operation-sindoor-and-indian-operations",
+    domain: "history",
+    title: "Operation Sindoor & Major Indian Military Operations",
+    subtitle: "From Operation Sindoor (2025) to Kargil, Siachen, and tri-service humanitarian & deterrence missions.",
+    tag: "HISTORY · INDIA OPERATIONS",
+    readTime: "8 min read",
+    image: "/images/countries/india-hero.jpg",
+    imageAlt: "Indian Armed Forces and New Delhi",
+    summary: "India's operational doctrine combines precision deterrence, high-altitude endurance, and rapid tri-service humanitarian and evacuation capabilities.",
+    sections: [
+      {
+        heading: "Operation Sindoor (2025)",
+        body: "Launched in May 2025 following the Pahalgam terror attack, Operation Sindoor demonstrated India's calibrated, tri-service precision-strike capability against terrorist infrastructure while emphasising measured escalation control and integrated air-defence readiness.",
+        points: [
+          "Coordinated long-range precision standoff strikes with minimal collateral footprint",
+          "Integrated air-defence grid (S-400, Akash, Barak-8) countering retaliatory drone and missile salvos",
+          "Demonstrated jointness across Indian Army, Indian Air Force, and Indian Navy"
+        ]
+      },
+      {
+        heading: "Foundational Operations",
+        body: "Earlier campaigns shaped India's mountain, maritime, and expeditionary readiness.",
+        points: [
+          "Operation Vijay (1999): High-altitude joint campaign to evict intrusions in the Kargil sector",
+          "Operation Meghdoot (1984–present): Securing the Siachen Glacier, the world's highest battlefield",
+          "Operation Cactus (1988): Rapid airborne and naval intervention to restore constitutional order in the Maldives",
+          "Operation Rahat & Devi Shakti: Large-scale non-combatant evacuation (NEO) and HADR missions"
+        ]
+      }
+    ],
+    keyTakeaways: [
+      "Operation Sindoor highlighted precision standoff weapons and integrated air defence",
+      "High-altitude logistics and tri-service jointness remain core Indian strengths",
+      "India's operational history spans deterrence, counter-terror, and regional HADR"
+    ],
+    relatedCountries: ["india"],
+    updatedAt: "2026-12-16",
+    sources: [
+      { label: "Ministry of Defence, India", url: "https://www.mod.gov.in/" },
+      { label: "Press Information Bureau (PIB)", url: "https://pib.gov.in/" }
+    ]
+  },
+  {
+    slug: "us-military-operations-modern-era",
+    domain: "history",
+    title: "United States Military Operations: Coalition & Precision Era",
+    subtitle: "How Desert Storm, Neptune Spear, Inherent Resolve, and Prosperity Guardian shaped modern US doctrine.",
+    tag: "HISTORY · USA OPERATIONS",
+    readTime: "7 min read",
+    image: "/images/countries/usa-hero.jpg",
+    imageAlt: "United States defense headquarters",
+    summary: "US operational history since 1991 reflects a shift toward stealth, precision-guided munitions, special operations, and multinational maritime coalitions.",
+    sections: [
+      {
+        heading: "Key Operations",
+        body: "Major US campaigns illustrate the evolution from large-scale conventional coalitions to distributed maritime security.",
+        points: [
+          "Operation Desert Storm (1991): Air-land coalition campaign showcasing stealth, GPS-guided munitions, and SEAD",
+          "Operation Neptune Spear (2011): High-value special operations raid in Abbottabad",
+          "Operation Inherent Resolve (2014–present): Multinational coalition against ISIS combining airpower and partner forces",
+          "Operation Prosperity Guardian (2023–present): Multinational naval task force protecting commercial shipping in the Red Sea"
+        ]
+      }
+    ],
+    keyTakeaways: [
+      "Joint all-domain command and coalition interoperability are central to US operations",
+      "Maritime freedom-of-navigation missions require persistent air and missile defence"
+    ],
+    relatedCountries: ["united-states"],
+    updatedAt: "2026-12-16",
+    sources: [{ label: "U.S. Department of Defense", url: "https://www.defense.gov/" }]
+  },
+  {
+    slug: "china-pla-operations-and-posture",
+    domain: "history",
+    title: "China PLA Operations: Escort, Peacekeeping & Joint Exercises",
+    subtitle: "The People's Liberation Army's transition from continental defence to far-seas escort and joint theatre exercises.",
+    tag: "HISTORY · CHINA OPERATIONS",
+    readTime: "6 min read",
+    image: "/images/countries/china-hero.jpg",
+    imageAlt: "Beijing skyline",
+    summary: "While the PLA has not fought a major conventional war since 1979, it conducts continuous anti-piracy patrols, UN peacekeeping, overseas evacuations, and large-scale joint exercises.",
+    sections: [
+      {
+        heading: "Operational Footprint",
+        body: "PLA deployments focus on sea-lane protection, overseas citizen evacuation, and regional deterrence.",
+        points: [
+          "Gulf of Aden Anti-Piracy Escort Task Forces (2008–present): Continuous PLAN deployments",
+          "Joint Sword & Strait Thunder Exercises: Integrated PLA Eastern Theater Command air, naval, and rocket force drills",
+          "Overseas NEO & UN Peacekeeping: Libya (2011), Yemen (2015), Sudan (2023), and UN missions in Africa/Middle East"
+        ]
+      }
+    ],
+    keyTakeaways: [
+      "Gulf of Aden patrols gave the PLA Navy sustained blue-water logistics experience",
+      "Joint Theater Commands emphasise integrated air, naval, missile, and cyber-electronic operations"
+    ],
+    relatedCountries: ["china"],
+    updatedAt: "2026-12-16",
+    sources: [{ label: "State Council Information Office, PRC", url: "https://english.www.gov.cn/" }]
+  },
+  {
+    slug: "russia-military-operations-and-arctic-posture",
+    domain: "history",
+    title: "Russian Military Operations: Syria, Arctic & CSTO Posture",
+    subtitle: "Expeditionary air-defence deployments, Northern Sea Route militarisation, and regional security.",
+    tag: "HISTORY · RUSSIA OPERATIONS",
+    readTime: "6 min read",
+    image: "/images/countries/usa-hero.jpg",
+    imageAlt: "Strategic command and northern operations",
+    summary: "Russian operational posture spans expeditionary air-ground support in Syria, Arctic bastion defence along the Northern Sea Route, and CSTO rapid-deployment missions.",
+    sections: [
+      {
+        heading: "Operational Theaters",
+        body: "Russian forces combine long-range aviation, integrated air defence, and ice-capable naval assets.",
+        points: [
+          "Syrian Deployment (2015–present): Tartus naval facility, Khmeimim airbase, and Aerospace Forces combat testing",
+          "Arctic & Northern Fleet Posture: Bastion defence for SSBNs and protection of the Northern Sea Route",
+          "CSTO Peacekeeping: Rapid-deployment exercises and stability missions in Central Asia"
+        ]
+      }
+    ],
+    keyTakeaways: [
+      "Arctic infrastructure and icebreaker fleets underpin Russia's northern strategic bastion",
+      "Expeditionary deployments tested unmanned systems, electronic warfare, and cruise missiles"
+    ],
+    relatedCountries: ["india"],
+    updatedAt: "2026-12-16",
+    sources: [{ label: "SIPRI – Military Expenditure & Operations", url: "https://www.sipri.org/" }]
+  },
+  {
+    slug: "india-russia-defense-cooperation",
+    domain: "geopolitics",
+    title: "India–Russia Strategic & Defense Cooperation",
+    subtitle: "From BrahMos and S-400 to Su-30MKI, AK-203, and joint technology transfer.",
+    tag: "GEOPOLITICS · INDIA–RUSSIA",
+    readTime: "7 min read",
+    image: "/images/countries/india-hero.jpg",
+    imageAlt: "India-Russia defense partnership",
+    summary: "India and Russia maintain a Special and Privileged Strategic Partnership anchored in decades of defense co-development, licensed production, and strategic autonomy.",
+    sections: [
+      {
+        heading: "Flagship Defense Programs",
+        body: "Bilateral cooperation has evolved from buyer–seller ties to joint design and Make-in-India manufacturing.",
+        points: [
+          "BrahMos Aerospace: Jointly developed supersonic cruise missile inducted across Army, Navy, and Air Force",
+          "S-400 Triumf: Long-range surface-to-air missile system strengthening India's layered air defence",
+          "Su-30MKI & T-90S Bhishma: Licensed production by HAL and Heavy Vehicles Factory Avadi",
+          "AK-203 Korwa: Indo-Russian Rifles Private Limited (IRRPL) manufacturing in Uttar Pradesh",
+          "Naval & Nuclear Cooperation: INS Vikramaditya carrier, Talwar-class frigates, and nuclear submarine leasing"
+        ]
+      }
+    ],
+    keyTakeaways: [
+      "BrahMos is a benchmark for India–Russia joint defense R&D and export",
+      "India balances Russian legacy platforms with indigenous systems and Western diversification"
+    ],
+    relatedCountries: ["india"],
+    updatedAt: "2026-12-16",
+    sources: [{ label: "Ministry of External Affairs, India", url: "https://www.mea.gov.in/" }]
+  },
+  {
+    slug: "live-geopolitics-india-usa-china-relations",
+    domain: "geopolitics",
+    title: "Live Geopolitical Relations: India, USA & China Matrices",
+    subtitle: "Bilateral and multilateral alignments shaping the Indo-Pacific, Eurasia, and global order.",
+    tag: "GEOPOLITICS · LIVE RELATIONS",
+    readTime: "8 min read",
+    image: "/images/countries/india-isro-maritime.jpg",
+    imageAlt: "Indo-Pacific geopolitical relations",
+    summary: "Understanding how India, the United States, and China manage simultaneous partnerships, rivalries, and multilateral commitments.",
+    sections: [
+      {
+        heading: "India's Bilateral & Multilateral Posture",
+        body: "India pursues multi-alignment and strategic autonomy across competing blocs.",
+        points: [
+          "India–USA: Major Defense Partner, iCET (critical & emerging tech), QUAD, LEMOA/COMCASA/BECA",
+          "India–Russia: Special & Privileged Strategic Partnership, defense co-production, energy trade",
+          "India–China: LAC border management and disengagement talks alongside BRICS/SCO engagement",
+          "India–France & Israel: Rafale, Scorpene submarines, Barak-8, and UAV/sensor cooperation"
+        ]
+      },
+      {
+        heading: "USA & China Global Alignments",
+        body: "Washington and Beijing anchor distinct networks of alliances and economic corridors.",
+        points: [
+          "USA: NATO collective defence, AUKUS (Australia–UK–US), QUAD, bilateral Indo-Pacific treaties",
+          "China: Belt and Road Initiative (BRI), China–Russia 'no limits' partnership, CPEC with Pakistan, SCO/BRICS"
+        ]
+      }
+    ],
+    keyTakeaways: [
+      "India's multi-alignment lets it partner with the US on tech while maintaining ties with Russia",
+      "US–China competition spans semiconductors, maritime corridors, and space/AI standards"
+    ],
+    relatedCountries: ["india", "united-states", "china"],
+    updatedAt: "2026-12-16",
+    sources: [
+      { label: "Ministry of External Affairs, India", url: "https://www.mea.gov.in/" },
+      { label: "U.S. Department of State", url: "https://www.state.gov/" }
+    ]
+  },
 ];

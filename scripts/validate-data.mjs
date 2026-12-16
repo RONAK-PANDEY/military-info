@@ -24,6 +24,12 @@ const countryImgs = [
   "/images/countries/china-infra-tech.jpg",
   "/images/countries/india-hero.jpg",
   "/images/countries/india-isro-maritime.jpg",
+  "/images/countries/india-su-30mki.jpg",
+  "/images/countries/china-type-055.jpg",
+  "/images/countries/usa-b-2-training.jpg",
+  "/images/countries/russia-s400.jpg",
+  "/images/countries/india-vikramaditya.jpg",
+  "/images/countries/atlas-fleet.jpg",
 ];
 const dataRoots = [
   "lib/data/equipment",
@@ -32,6 +38,8 @@ const dataRoots = [
 let duplicateSlugErrors = 0;
 let brokenReferenceErrors = 0;
 let brokenLocalImageErrors = 0;
+let duplicateContentImageErrors = 0;
+let duplicateCountryGalleryErrors = 0;
 
 function readFilesRecursive(directory) {
   const fullDirectory = path.resolve(directory);
@@ -63,6 +71,15 @@ const countrySlugs = new Set();
 for (const file of countryFiles) {
   const text = fs.readFileSync(file, "utf8");
   for (const match of text.matchAll(/slug:\s*["']([^"']+)["']/g)) countrySlugs.add(match[1]);
+
+  const cover = text.match(/^\s*image:\s*["']([^"']+)["']/m)?.[1];
+  const gallery = text.match(/gallery:\s*\[([\s\S]*?)\]/)?.[1] ?? "";
+  for (const image of gallery.matchAll(/src:\s*["']([^"']+)["']/g)) {
+    if (image[1] === cover) {
+      console.error(`Country cover is repeated in its gallery: ${image[1]} (${path.relative(process.cwd(), file)})`);
+      duplicateCountryGalleryErrors++;
+    }
+  }
 }
 
 const articleFile = path.resolve("lib/data/articles.ts");
@@ -74,6 +91,21 @@ if (fs.existsSync(articleFile)) {
         console.error(`Unresolved relatedCountries slug: ${countryMatch[1]}`);
         brokenReferenceErrors++;
       }
+    }
+  }
+}
+
+const contentImageOwners = new Map();
+for (const file of ["lib/data/articles.ts", "lib/data/scenarios.ts"]) {
+  const text = fs.readFileSync(path.resolve(file), "utf8");
+  for (const match of text.matchAll(/slug:\s*["']([^"']+)["'][\s\S]*?image:\s*["'](\/images\/[^"']+)["']/g)) {
+    const [, slug, image] = match;
+    const owner = contentImageOwners.get(image);
+    if (owner) {
+      console.error(`Repeated article/scenario image "${image}" in ${owner} and ${slug}`);
+      duplicateContentImageErrors++;
+    } else {
+      contentImageOwners.set(image, slug);
     }
   }
 }
@@ -120,7 +152,7 @@ for (const p of countryImgs) {
   }
 }
 
-console.log(`Validated ${okEntries.length} equipment images (${uniquePaths.size} unique paths), ${countryImgs.length} country images, missing/invalid: ${missingFiles}, unexpected remote media: ${externalMediaReferences}`);
-if (okEntries.length < 100 || uniquePaths.size !== okEntries.length || missingFiles > 0 || externalMediaReferences > 0 || duplicateSlugErrors > 0 || brokenReferenceErrors > 0 || brokenLocalImageErrors > 0) {
+console.log(`Validated ${okEntries.length} equipment images (${uniquePaths.size} unique paths), ${countryImgs.length} country images, missing/invalid: ${missingFiles}, repeated content images: ${duplicateContentImageErrors + duplicateCountryGalleryErrors}, unexpected remote media: ${externalMediaReferences}`);
+if (okEntries.length < 100 || uniquePaths.size !== okEntries.length || missingFiles > 0 || externalMediaReferences > 0 || duplicateSlugErrors > 0 || brokenReferenceErrors > 0 || brokenLocalImageErrors > 0 || duplicateContentImageErrors > 0 || duplicateCountryGalleryErrors > 0) {
   process.exit(1);
 }

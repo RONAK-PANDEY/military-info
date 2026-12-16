@@ -65,6 +65,7 @@ export type CountryGalleryItem = {
   caption: string;
   credit?: string;
   sourceUrl?: string;
+  layout?: "panoramic";
 };
 
 export type Country = {
@@ -77,6 +78,7 @@ export type Country = {
   languages: string;
   overview: string;
   image: string;
+  imageAlt: string;
   flag: string;
   neighbours: string[];
   keyMetrics?: CountryMetric[];

@@ -8,7 +8,8 @@ export const scenarios: Scenario[] = [
     duration: "10-15 min",
     difficulty: "Beginner",
     summary: "A fictional border incident, incomplete reporting and diplomatic pressure test the quality of decision-making.",
-    image: "/images/countries/india-hero.jpg",
+    image: "/images/equipment/zorawar-tank.jpg",
+    imageAlt: "A Zorawar light tank, illustrating a fictional high-altitude border incident",
     briefing: "Two fictional neighbouring countries, Ardin and Belvar, report an incident near a disputed border. Early reports conflict. Social media posts spread unverified claims, while both governments face public pressure. You are part of a civilian crisis coordination group. Your job is to reduce uncertainty, protect civilians and preserve communication.",
     indicators: ["Verified information", "Diplomatic stability", "Public confidence", "Civilian safety"],
     choices: [
@@ -33,6 +34,7 @@ export const scenarios: Scenario[] = [
     difficulty: "Advanced",
     summary: "Explore how uncertainty, warning errors and poor communication can increase strategic risk-and how safeguards can reduce it.",
     image: "/images/equipment/columbia-class-ssbn.jpg",
+    imageAlt: "A Columbia-class ballistic-missile submarine",
     briefing: "A fictional early-warning centre reports an unusual signal during a period of international tension. The information is incomplete and has not been independently corroborated. You are advising a national crisis-prevention group. The simulation focuses on communication, verification, human judgement and risk reduction-not launch procedures or operational targeting.",
     indicators: ["Information confidence", "Crisis stability", "Human oversight", "Escalation risk"],
     choices: [
@@ -56,8 +58,8 @@ export const scenarios: Scenario[] = [
     duration: "8-12 min",
     difficulty: "Intermediate",
     summary: "A fictional autonomous monitoring system produces a misleading alert. Decide how humans should supervise it.",
-    image: "/images/equipment/ai-decision-support.png",
-    imageAlt: "Diagram showing artificial intelligence, machine learning, neural networks and generative models as nested terms",
+    image: "/images/equipment/quadruped-ugv.jpg",
+    imageAlt: "A quadruped unmanned ground robot",
     briefing: "A fictional public-safety and monitoring network uses AI to flag unusual activity. During a tense international incident, the system generates a high-priority alert. The model's confidence score is high, but the underlying data is incomplete. You are the independent oversight lead. You must balance response speed, accountability and human review.",
     indicators: ["System reliability", "Human oversight", "Public trust", "Risk of false alarm"],
     choices: [
@@ -81,7 +83,8 @@ export const scenarios: Scenario[] = [
     duration: "10-15 min",
     difficulty: "Intermediate",
     summary: "A shipping disruption spreads through energy, food, communications and trade networks. Explore cascading effects and cooperative responses.",
-    image: "/images/equipment/aircraft-carrier.jpg",
+    image: "/images/editorial/container-port.svg",
+    imageAlt: "An editorial illustration of a container ship and port infrastructure",
     briefing: "A fictional disruption affects a major international shipping corridor. The interruption is initially expected to last a few days, but uncertainty grows. Import-dependent economies, energy users, food suppliers and transport firms react. You are coordinating a civilian resilience group. Your priorities are continuity of essential services, transparent communication and international cooperation.",
     indicators: ["Supply continuity", "Public confidence", "Humanitarian resilience", "International coordination"],
     choices: [
@@ -104,7 +107,8 @@ export const scenarios: Scenario[] = [
     duration: "10-14 min",
     difficulty: "Intermediate",
     summary: "Commercial vessels report navigation interference in a busy fictional sea lane. Manage maritime safety and diplomatic de-escalation.",
-    image: "/images/countries/usa-space-maritime.jpg",
+    image: "/images/equipment/ticonderoga-cruiser.jpg",
+    imageAlt: "A Ticonderoga-class cruiser underway at sea",
     briefing: "In the fictional Strait of Veridia, commercial tankers report GPS spoofing and disputed vessel-inspection notices. Insurance premiums spike. You advise a regional maritime safety forum tasked with keeping sea lanes open and preventing naval miscalculation.",
     indicators: ["Maritime safety", "Freedom of navigation", "Regional stability", "Economic continuity"],
     choices: [
@@ -126,7 +130,8 @@ export const scenarios: Scenario[] = [
     duration: "10-12 min",
     difficulty: "Intermediate",
     summary: "A regional power-grid operator detects unusual telemetry across substations during winter peak demand.",
-    image: "/images/equipment/cyber-defence-operations.png",
+    image: "/images/editorial/power-grid.svg",
+    imageAlt: "A regional electricity grid linking substations and essential services",
     briefing: "A fictional regional grid operator reports anomalous software behaviour across three substations. Early speculation blames a foreign state, though a misconfigured update is also possible. You lead the national cyber-resilience response.",
     indicators: ["Grid continuity", "Attribution accuracy", "Public calm", "System recovery"],
     choices: [
@@ -148,7 +153,8 @@ export const scenarios: Scenario[] = [
     duration: "10-15 min",
     difficulty: "Advanced",
     summary: "A debris cloud threatens weather and communications satellites in Low Earth Orbit.",
-    image: "/images/countries/india-isro-maritime.jpg",
+    image: "/images/equipment/qianfan-megaconstellation.jpg",
+    imageAlt: "An illustration of a large low-Earth-orbit satellite constellation",
     briefing: "Tracking centres detect a high-probability conjunction between uncatalogued orbital debris and commercial/civilian satellites operated by multiple nations. You coordinate an international space-traffic advisory cell.",
     indicators: ["Orbital safety", "Data transparency", "International trust", "Service continuity"],
     choices: [
@@ -170,7 +176,8 @@ export const scenarios: Scenario[] = [
     duration: "10-14 min",
     difficulty: "Beginner",
     summary: "A severe cyclone hits a disputed coastal region. Coordinate neutral humanitarian relief across sensitive boundaries.",
-    image: "/images/countries/china-infra-tech.jpg",
+    image: "/images/equipment/c-130j-super-hercules.jpg",
+    imageAlt: "A C-130J transport aircraft used for humanitarian airlift",
     briefing: "A major cyclone damages ports and roads in a fictional coastal province near an international boundary. Civilian hospitals need medical supplies and clean water within 48 hours. You lead a joint humanitarian logistics task force.",
     indicators: ["Civilian relief", "Neutrality & access", "Logistics speed", "Diplomatic trust"],
     choices: [
@@ -192,7 +199,8 @@ export const scenarios: Scenario[] = [
     duration: "8-12 min",
     difficulty: "Beginner",
     summary: "Fabricated audio and satellite imagery circulate during a tense diplomatic summit.",
-    image: "/images/countries/usa-hero.jpg",
+    image: "/images/editorial/crisis-broadcast.svg",
+    imageAlt: "A broadcast claim being checked against source records",
     briefing: "Hours before a major diplomatic summit, a synthetic audio clip and altered satellite image go viral, claiming a naval clash has occurred. Financial markets dip and public anxiety rises. You lead the public-communications verification desk.",
     indicators: ["Media accuracy", "Public trust", "Diplomatic calm", "Response speed"],
     choices: [
@@ -214,7 +222,8 @@ export const scenarios: Scenario[] = [
     duration: "10-14 min",
     difficulty: "Beginner",
     summary: "A research vessel loses propulsion in shifting sea ice. Coordinate multi-nation rescue in a harsh environment.",
-    image: "/images/countries/china-hero.jpg",
+    image: "/images/editorial/arctic-rescue.svg",
+    imageAlt: "A rescue vessel approaching a research ship in polar sea ice",
     briefing: "A fictional polar research ship with 42 scientists and crew loses propulsion near drifting sea ice. Weather is deteriorating and satellite bandwidth is limited. You coordinate a multi-nation Arctic/polar Search and Rescue (SAR) response.",
     indicators: ["Crew survival", "Multinational cooperation", "Communications clarity", "Environmental safety"],
     choices: [

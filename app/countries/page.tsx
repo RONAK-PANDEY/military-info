@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import CountryExplorer from "@/components/CountryExplorer";
 import WorldMapExplorer from "@/components/WorldMapExplorer";
@@ -15,7 +16,15 @@ export default function CountriesPage() {
   return (
     <>
       <section className="country-hero page-hero">
-        <div className="country-hero-image" aria-hidden="true" />
+        <div className="country-hero-image" aria-hidden="true">
+          <Image
+            src="/images/countries/india-vikramaditya.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+          />
+        </div>
         <div className="country-hero-text">
           <div className="section-kicker light-kicker">FOUR COUNTRY PROFILES</div>
           <h1>
@@ -35,6 +44,16 @@ export default function CountriesPage() {
             <span>{countries.length} profiles in the atlas</span>
           </div>
         </div>
+        <p className="country-hero-credit">
+          Photo: Indian Navy (GODL-India).{" "}
+          <a
+            href="https://commons.wikimedia.org/wiki/File:INS_Vikramaditya_(R33)_with_a_Sea_Harrier"
+            target="_blank"
+            rel="noreferrer"
+          >
+            View source
+          </a>
+        </p>
       </section>
 
       <section className="section-block page-content-block">

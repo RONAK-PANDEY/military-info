@@ -360,3 +360,27 @@ html[data-theme="dark"] .secondary-button{background:transparent;border-color:va
 @media(prefers-reduced-motion:reduce){
   .domain-card img,.card-image-wrap img{transition:none!important}
 }
+
+.country-profile-hero>img{width:100%;height:100%;object-fit:cover}
+.country-gallery-image{position:relative;aspect-ratio:16/9;overflow:hidden;background:#e8edf1}
+.country-gallery-image img{width:100%;height:100%;object-fit:cover}
+.country-gallery-panorama{aspect-ratio:3.28}
+@media(max-width:700px){.country-gallery-panorama{aspect-ratio:16/9}.country-gallery-panorama img{object-fit:contain!important}}
+.country-hero{position:relative;isolation:isolate;overflow:hidden}
+.country-hero-image{position:absolute;inset:0;z-index:0;overflow:hidden}
+.country-hero-image img{width:100%;height:100%;object-fit:cover}
+.country-hero-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,25,42,.96),rgba(10,25,42,.72) 60%,rgba(10,25,42,.2))}
+.country-hero-text{position:relative;z-index:1}
+.country-feature-bg{z-index:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:none;overflow:hidden}
+.country-feature-panel{position:relative;min-width:0;overflow:hidden}
+.country-feature-panel img{width:100%;height:100%;object-fit:cover}
+.country-feature-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,31,51,.93),rgba(18,43,68,.76))}
+.country-feature-content,.country-profile-list,.country-feature-side{position:relative;z-index:1}
+.country-hero-credit{position:absolute;right:32px;bottom:12px;z-index:2;margin:0;color:#e1e9ef;font-size:9px}
+.country-hero-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.simulation-hero:before,.geopolitics-hero:before,.history-hero:before,.future-hero:before,.learning-hero:before{display:block}
+.simulation-hero:before{background-image:linear-gradient(90deg,rgba(12,30,49,.97),rgba(12,30,49,.82) 65%,rgba(12,30,49,.45)),url('/images/equipment/ins-jalashwa-lpd.jpg')}
+.geopolitics-hero:before{background-image:linear-gradient(90deg,rgba(12,30,49,.97),rgba(12,30,49,.82) 65%,rgba(12,30,49,.45)),url('/images/equipment/constellation-frigate.jpg')}
+.history-hero:before{background-image:linear-gradient(90deg,rgba(12,30,49,.97),rgba(12,30,49,.82) 65%,rgba(12,30,49,.45)),url('/images/equipment/m1-abrams.jpg')}
+.future-hero:before{background-image:linear-gradient(90deg,rgba(12,30,49,.97),rgba(12,30,49,.82) 65%,rgba(12,30,49,.45)),url('/images/equipment/military-ground-robot.jpg')}
+.learning-hero:before{background-image:linear-gradient(90deg,rgba(12,30,49,.97),rgba(12,30,49,.82) 65%,rgba(12,30,49,.45)),url('/images/equipment/gaganyaan-space.webp')}

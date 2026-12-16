@@ -11,6 +11,7 @@ export const russia: Country = {
   overview:
     "Spanning eleven time zones across Eurasia, Russia maintains a large nuclear triad, extensive Arctic and Northern Sea Route infrastructure, major conventional forces and a globally significant defence-industrial base.",
   image: "/images/countries/russia-t90m.jpg",
+  imageAlt: "A Russian T-90M main battle tank",
   flag: "🇷🇺",
   neighbours: ["China", "Kazakhstan", "Mongolia", "Belarus", "Finland", "Norway", "Georgia", "Azerbaijan", "Ukraine"],
   keyMetrics: [
@@ -47,11 +48,11 @@ export const russia: Country = {
   ],
   gallery: [
     {
-      src: "/images/countries/russia-t90m.jpg",
-      alt: "Russian T-90M main battle tank",
-      caption: "A T-90M main battle tank.",
-      credit: "Ministry of Defence of the Russian Federation (CC BY 4.0)",
-      sourceUrl: "https://commons.wikimedia.org/wiki/File:T-90M.jpg",
+      src: "/images/countries/russia-s400.jpg",
+      alt: "A Russian S-400 Triumf air-defence system",
+      caption: "An S-400 Triumf air-defence system.",
+      credit: "Соколрус (CC BY-SA 4.0)",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:%D0%A1-400_%C2%AB%D0%A2%D1%80%D0%B8%D1%83%D0%BC%D1%84%C2%BB.JPG",
     },
   ],
   sections: [

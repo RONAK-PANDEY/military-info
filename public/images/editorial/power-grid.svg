@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title">
+  <title id="title">Power stations and substations connected across a regional electricity grid</title>
+  <rect width="1200" height="675" fill="#eeeae2"/>
+  <path d="M0 330h1200M190 145v375m270-375v375m270-375v375m270-375v375" fill="none" stroke="#759e8a" stroke-width="8"/>
+  <g fill="#fff" stroke="#15334b" stroke-width="6">
+    <rect x="105" y="260" width="170" height="145" rx="8"/><rect x="375" y="260" width="170" height="145" rx="8"/><rect x="645" y="260" width="170" height="145" rx="8"/><rect x="915" y="260" width="170" height="145" rx="8"/>
+  </g>
+  <g fill="#c37768">
+    <circle cx="190" cy="330" r="24"/><circle cx="460" cy="330" r="24"/><circle cx="730" cy="330" r="24"/><circle cx="1000" cy="330" r="24"/>
+  </g>
+  <g fill="#15334b" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">
+    <text x="190" y="455">GENERATION</text><text x="460" y="455">SUBSTATION</text><text x="730" y="455">CONTROL</text><text x="1000" y="455">ESSENTIALS</text>
+  </g>
+  <text x="600" y="575" fill="#536774" font-family="Arial,sans-serif" font-size="21" text-anchor="middle">Reliable service depends on people, procedures and connected systems</text>
+</svg>

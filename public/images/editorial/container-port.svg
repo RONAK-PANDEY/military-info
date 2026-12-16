@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title">
+  <title id="title">Container ship and port infrastructure in a global supply chain</title>
+  <rect width="1200" height="675" fill="#eeeae2"/>
+  <path d="M0 495h1200v180H0z" fill="#c9d9d8"/>
+  <path d="M160 430h790l-95 110H255z" fill="#15334b"/>
+  <path d="M285 365h120v65H285zm130 0h120v65H415zm130 0h120v65H545zm130 0h120v65H675zm130 0h120v65H805z" fill="#c37768" stroke="#eeeae2" stroke-width="6"/>
+  <path d="M905 170v195m-145 0 145-195h145M945 170h60m-30 0v195M980 255h120" fill="none" stroke="#15334b" stroke-width="12"/>
+  <path d="M300 560q45 25 90 0t90 0t90 0t90 0t90 0t90 0t90 0" fill="none" stroke="#759e8a" stroke-width="8"/>
+  <text x="600" y="625" fill="#15334b" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle">PORTS · ROUTES · ESSENTIAL GOODS</text>
+</svg>

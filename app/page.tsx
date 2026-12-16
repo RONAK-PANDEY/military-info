@@ -19,8 +19,8 @@ export default function HomePage() {
     0
   );
   const featuredAircraft = equipment.find((item) => item.slug === "mq-9-reaper");
-  const featuredCarrier = equipment.find((item) => item.slug === "gerald-r-ford-carrier");
-  const featuredCarrierImage = "/images/countries/usa-gerald-r-ford.jpg";
+  const featuredCarrier = equipment.find((item) => item.slug === "aircraft-carrier");
+  const featuredCarrierImage = "/images/countries/atlas-fleet.jpg";
   const featuredScenario = scenarios[0];
 
   return (
@@ -162,7 +162,13 @@ export default function HomePage() {
       </section>
 
       <section className="country-feature section-block">
-        <div className="country-feature-bg" aria-hidden="true" />
+        <div className="country-feature-bg" aria-hidden="true">
+          {countries.map((country) => (
+            <span className="country-feature-panel" key={country.slug}>
+              <Image src={country.image} alt="" fill sizes="25vw" />
+            </span>
+          ))}
+        </div>
         <div className="country-feature-content">
           <div className="section-kicker light-kicker">FOUR COUNTRY PROFILES</div>
           <div className="country-feature-title">

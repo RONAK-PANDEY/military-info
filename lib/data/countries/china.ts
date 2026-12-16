@@ -10,6 +10,7 @@ export const china: Country = {
   languages: "Standard Chinese (Mandarin); recognised regional and minority languages",
   flag: "🇨🇳",
   image: "/images/countries/china-type-99a.jpg",
+  imageAlt: "A Chinese Type 99A main battle tank",
   neighbours: [
     "India",
     "Pakistan",
@@ -66,11 +67,12 @@ export const china: Country = {
   ],
   gallery: [
     {
-      src: "/images/countries/china-type-99a.jpg",
-      alt: "Chinese Type 99A main battle tank",
-      caption: "A Type 99A main battle tank in service with the People's Liberation Army.",
-      credit: "Tyg728 (CC BY-SA 4.0)",
-      sourceUrl: "https://commons.wikimedia.org/wiki/File:ZTZ-99A_tank_front_20170902.jpg",
+      src: "/images/countries/china-type-055.jpg",
+      alt: "A Type 055 destroyer of the People's Liberation Army Navy",
+      caption: "The Type 055 destroyer Nanchang underway.",
+      credit: "Japan Joint Staff (CC BY 4.0)",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:PLANS_Nanchang_(DDG-101)_20210427.jpg",
+      layout: "panoramic",
     },
   ],
   sections: [

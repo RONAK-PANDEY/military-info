@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title">
+  <title id="title">Three-way relationship map linking Washington, Beijing and New Delhi</title>
+  <rect width="1200" height="675" fill="#eeeae2"/>
+  <path d="M600 145 300 500h600z" fill="none" stroke="#8da0a8" stroke-width="4"/>
+  <path d="m600 145 0 355M300 500l450-178M900 500 450 322" fill="none" stroke="#c37768" stroke-width="3" stroke-dasharray="10 10"/>
+  <circle cx="600" cy="145" r="68" fill="#15334b"/><circle cx="300" cy="500" r="68" fill="#15334b"/><circle cx="900" cy="500" r="68" fill="#15334b"/>
+  <g fill="#f8f6f1" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle">
+    <text x="600" y="152">WASHINGTON</text><text x="300" y="507">BEIJING</text><text x="900" y="507">NEW DELHI</text>
+  </g>
+  <g fill="#344b5a" font-family="Arial,sans-serif" font-size="17" text-anchor="middle">
+    <text x="465" y="310">Competition</text><text x="735" y="310">Cooperation</text><text x="600" y="555">Trade · security · diplomacy</text>
+  </g>
+</svg>

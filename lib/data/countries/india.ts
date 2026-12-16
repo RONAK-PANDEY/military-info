@@ -10,6 +10,7 @@ export const india: Country = {
   languages: "Hindi and English for Union official purposes; 22 Eighth Schedule languages",
   flag: "🇮🇳",
   image: "/images/countries/india-arjun-mk1a.jpg",
+  imageAlt: "An Indian Arjun Mk1A main battle tank during field trials",
   neighbours: ["Pakistan", "China", "Nepal", "Bhutan", "Bangladesh", "Myanmar"],
   overview:
     "India is the world's most populous nation and largest parliamentary democracy, located at the heart of the Indian Ocean region. It combines a fast-growing services, digital, and manufacturing economy with an indigenous space programme, modernising armed forces, and multi-aligned global diplomacy.",
@@ -55,11 +56,11 @@ export const india: Country = {
   ],
   gallery: [
     {
-      src: "/images/countries/india-arjun-mk1a.jpg",
-      alt: "Indian Arjun Mk1A main battle tank during field trials",
-      caption: "An Arjun Mk1A during field trials.",
-      credit: "DRDO (GODL-India)",
-      sourceUrl: "https://commons.wikimedia.org/wiki/File:Arjun_MK1A_field_trials.jpg",
+      src: "/images/countries/india-su-30mki.jpg",
+      alt: "Indian Su-30MKI fighter during an air exercise",
+      caption: "A Su-30MKI taking part in Exercise Pitch Black.",
+      credit: "wallycacsabre (CC BY 2.0)",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Darwin_Pitch_Black_2022_5WAL8054_(52336923377).jpg",
     },
   ],
   sections: [

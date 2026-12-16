@@ -10,6 +10,7 @@ export const unitedStates: Country = {
   languages: "English (de facto national language; no single federal official language)",
   flag: "🇺🇸",
   image: "/images/countries/usa-gerald-r-ford.jpg",
+  imageAlt: "USS Gerald R. Ford underway at sea",
   neighbours: ["Canada", "Mexico"],
   overview:
     "The United States is a federal constitutional republic spanning continental North America, Alaska, Hawaii, and overseas territories. It combines a highly diversified technology and services economy with global diplomatic alliances, extensive maritime and aerospace reach, and a large research and defence-industrial ecosystem.",
@@ -50,12 +51,11 @@ export const unitedStates: Country = {
   ],
   gallery: [
     {
-      src: "/images/countries/usa-gerald-r-ford.jpg",
-      alt: "USS Gerald R. Ford underway at sea",
-      caption: "USS Gerald R. Ford underway on 8 April 2017.",
-      credit: "U.S. Navy photo by Mass Communication Specialist 2nd Class Ridge Leoni (Public domain)",
-      sourceUrl:
-        "https://commons.wikimedia.org/wiki/File:Bow_view_of_USS_Gerald_R._Ford_(CVN-78)_underway_on_8_April_2017.JPG",
+      src: "/images/countries/usa-b-2-training.jpg",
+      alt: "A B-2 Spirit bomber flying alongside an F-35B",
+      caption: "A B-2 Spirit flying with an F-35B during joint training.",
+      credit: "Royal Air Force (OGL v1.0)",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:RAF_F-35B_integration_flying_training_with_USAF_B-2_30092019_-_4.jpg",
     },
   ],
   sections: [

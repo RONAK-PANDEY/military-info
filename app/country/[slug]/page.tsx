@@ -18,9 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const country = countries.find((entry) => entry.slug === slug);
   if (!country) return { title: "Country profile not found" };
-  const imageAlt =
-    country.gallery?.find((image) => image.src === country.image)?.alt ??
-    `${country.name} country profile image`;
+  const imageAlt = country.imageAlt;
   return {
     title: `${country.name} | Country Profile`,
     description: country.overview,
@@ -41,9 +39,7 @@ export default async function CountryPage({
   const { slug } = await params;
   const country = countries.find((c) => c.slug === slug);
   if (!country) notFound();
-  const imageAlt =
-    country.gallery?.find((image) => image.src === country.image)?.alt ??
-    `${country.name} country profile image`;
+  const imageAlt = country.imageAlt;
 
   return (
     <>
@@ -176,7 +172,9 @@ export default async function CountryPage({
                   <div className="country-gallery-grid">
                     {country.gallery.map((item) => (
                       <figure className="country-gallery-card" key={item.src}>
-                        <Image src={item.src} alt={item.alt} fill sizes="(max-width: 700px) 100vw, 33vw" style={{objectFit:"cover"}} />
+                        <div className={`country-gallery-image${item.layout === "panoramic" ? " country-gallery-panorama" : ""}`}>
+                          <Image src={item.src} alt={item.alt} fill sizes="(max-width: 700px) 100vw, 50vw" style={{objectFit:"cover"}} />
+                        </div>
                         <figcaption>
                           <span>{item.caption}</span>
                           {item.credit && item.sourceUrl && (

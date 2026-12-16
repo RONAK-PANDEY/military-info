@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title">
+  <title id="title">A broadcast claim checked against source records before publication</title>
+  <rect width="1200" height="675" fill="#eeeae2"/>
+  <path d="M175 270h335v210H175z" fill="#15334b"/>
+  <path d="m245 340 66-45v160l-66-45h-35v-70z" fill="#f4f1ea"/>
+  <path d="M340 335q65 40 0 80m30-115q110 75 0 150" fill="none" stroke="#c37768" stroke-width="9"/>
+  <path d="M565 375h145m-35-32 35 32-35 32" fill="none" stroke="#8da0a8" stroke-width="8"/>
+  <rect x="755" y="205" width="280" height="280" rx="14" fill="#fff" stroke="#15334b" stroke-width="7"/>
+  <path d="m825 345 54 54 102-115" fill="none" stroke="#759e8a" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#15334b" font-family="Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle">
+    <text x="340" y="530">UNVERIFIED CLAIM</text><text x="895" y="530">SOURCE CHECK</text>
+  </g>
+</svg>

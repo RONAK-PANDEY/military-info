@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title">
+  <title id="title">A source-checking path from a claim to a verified public briefing</title>
+  <rect width="1200" height="675" fill="#eeeae2"/>
+  <g fill="#fff" stroke="#15334b" stroke-width="5">
+    <rect x="95" y="190" width="270" height="250" rx="8"/><rect x="465" y="190" width="270" height="250" rx="8"/><rect x="835" y="190" width="270" height="250" rx="8"/>
+  </g>
+  <g fill="none" stroke="#c37768" stroke-width="8">
+    <path d="M365 315h100m-25-24 25 24-25 24M735 315h100m-25-24 25 24-25 24"/>
+  </g>
+  <g fill="#15334b" font-family="Arial,sans-serif" text-anchor="middle">
+    <text x="230" y="260" font-size="25" font-weight="700">CLAIM</text><text x="230" y="315" font-size="18">Save the original</text><text x="230" y="345" font-size="18">and its context</text>
+    <text x="600" y="260" font-size="25" font-weight="700">CHECK</text><text x="600" y="315" font-size="18">Compare sources</text><text x="600" y="345" font-size="18">and provenance</text>
+    <text x="970" y="260" font-size="25" font-weight="700">BRIEF</text><text x="970" y="315" font-size="18">Publish what is</text><text x="970" y="345" font-size="18">known and unknown</text>
+  </g>
+  <circle cx="230" cy="395" r="17" fill="#c37768"/><circle cx="600" cy="395" r="17" fill="#759e8a"/><circle cx="970" cy="395" r="17" fill="#759e8a"/>
+</svg>

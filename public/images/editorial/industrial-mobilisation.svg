@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title">
+  <title id="title">Railway, factory and telegraph links in industrial mobilisation</title>
+  <rect width="1200" height="675" fill="#eeeae2"/>
+  <path d="M0 495h1200" stroke="#15334b" stroke-width="10"/>
+  <path d="M0 535h1200M80 490v55m110-55v55m110-55v55m110-55v55m110-55v55m110-55v55m110-55v55m110-55v55m110-55v55" stroke="#8b7467" stroke-width="7"/>
+  <path d="M165 470V290h215v180M410 470V220h280v250M720 470V325h205v145" fill="#c37768" stroke="#15334b" stroke-width="8"/>
+  <path d="M210 325h125m-125 50h125m130-105h195m-195 55h195m-195 55h195m80-25h130" stroke="#eeeae2" stroke-width="12"/>
+  <path d="M235 195v-75m0 0 70 35-70 35m390-35h190m-190 0 20-20m-20 20 20 20" fill="none" stroke="#15334b" stroke-width="7"/>
+  <g fill="#15334b" font-family="Arial,sans-serif" font-size="23" font-weight="700">
+    <text x="105" y="625">RAILWAYS</text><text x="505" y="625">MASS PRODUCTION</text><text x="900" y="625">TELEGRAPH</text>
+  </g>
+</svg>

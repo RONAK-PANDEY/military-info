@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title">
+  <title id="title">A comparison matrix for India, China and the United States</title>
+  <rect width="1200" height="675" fill="#eeeae2"/>
+  <path d="M325 185h550M325 335h550M325 485h550M425 125v410M600 125v410M775 125v410" stroke="#aab5b7" stroke-width="3"/>
+  <path d="M325 125h550v410H325z" fill="none" stroke="#15334b" stroke-width="6"/>
+  <g fill="#15334b" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle">
+    <text x="512" y="165">INDIA</text><text x="687" y="165">CHINA</text><text x="862" y="165">UNITED STATES</text>
+    <text x="270" y="265" text-anchor="end">TRADE</text><text x="270" y="415" text-anchor="end">TECHNOLOGY</text><text x="270" y="515" text-anchor="end">DIPLOMACY</text>
+  </g>
+  <g fill="#c37768"><circle cx="425" cy="260" r="15"/><circle cx="600" cy="260" r="15"/><circle cx="775" cy="410" r="15"/><circle cx="600" cy="510" r="15"/></g>
+  <g fill="#759e8a"><circle cx="775" cy="260" r="15"/><circle cx="425" cy="410" r="15"/><circle cx="425" cy="510" r="15"/></g>
+  <text x="600" y="605" fill="#536774" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">A framework for comparing public policy, not a scorecard</text>
+</svg>

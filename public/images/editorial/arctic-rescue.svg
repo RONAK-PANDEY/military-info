@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title">
+  <title id="title">Rescue vessel approaching a research ship in polar sea ice</title>
+  <rect width="1200" height="675" fill="#e8eef0"/>
+  <path d="M0 380q120-40 240 0t240 0t240 0t240 0t240 0v295H0z" fill="#b9d1d7"/>
+  <path d="M70 440h460l-60 75H145zM660 385h390l-50 67H710z" fill="#15334b"/>
+  <path d="M190 360h190v80H190zm620-55h125v80H810z" fill="#c37768" stroke="#15334b" stroke-width="6"/>
+  <path d="M0 550 120 520l105 38 115-27 135 37 130-32 130 36 120-29 135 36 110-26" fill="none" stroke="#fff" stroke-width="18"/>
+  <path d="M360 225h170m-85-60v110m-60-50h120" stroke="#759e8a" stroke-width="8"/>
+  <text x="600" y="625" fill="#15334b" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle">SHARE THE SEARCH · COORDINATE THE RESCUE</text>
+</svg>

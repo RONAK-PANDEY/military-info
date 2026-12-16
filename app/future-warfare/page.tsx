@@ -1,6 +1,13 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowUpRight, Bot, BrainCircuit, Cpu, Radar, Satellite, ShieldCheck, Waves } from "lucide-react";
 import { articles } from "@/lib/data";
+
+export const metadata: Metadata = {
+  title: "Future Warfare, AI and Emerging Technology",
+  description: "Explore AI, autonomy, space, cyber resilience, quantum technology and the policy questions around emerging systems.",
+  alternates: { canonical: "/future-warfare" },
+};
 
 const topics = [
   { icon: BrainCircuit, title: "AI and decision support", desc: "Machine learning, data analysis, sensor fusion, decision-support systems and reliability." },

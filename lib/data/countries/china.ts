@@ -35,6 +35,13 @@ export const china: Country = {
     { label: "PLAN Battle Force Fleet", value: "~370+ ships & subs", year: "2025–2026, US DoD Report" },
     { label: "Official Defence Budget", value: "~1.67 trillion CNY (~$231B)", year: "2024, NPC Budget Report" },
   ],
+  inventory: [
+    { category: "Main battle tanks", value: "Approximately 5,500", year: "2025 estimate", source: "IISS Military Balance", sourceUrl: "https://www.iiss.org/publications/the-military-balance/", note: "Public estimates include tanks of several generations and units." },
+    { category: "Combat aircraft", value: "Approximately 3,100+", year: "2025 estimate", source: "US DoD / IISS", sourceUrl: "https://media.defense.gov/", note: "Includes fighters, bombers and attack aircraft across PLAAF and PLAN aviation." },
+    { category: "Naval vessels", value: "More than 370 battle force", year: "2025 estimate", source: "US Department of Defense", sourceUrl: "https://media.defense.gov/", note: "Hulls can differ from commissioned combatant counts." },
+    { category: "Nuclear warheads", value: "Approximately 600", year: "January 2025 estimate", source: "SIPRI Yearbook 2025", sourceUrl: "https://www.sipri.org/yearbook", note: "Rapidly changing public estimate; not an official declared stockpile." },
+    { category: "Attack helicopters", value: "Approximately 280+", year: "2025 estimate", source: "IISS Military Balance", sourceUrl: "https://www.iiss.org/publications/the-military-balance/", note: "Includes attack and armed utility helicopter types." },
+  ],
   serviceBranches: [
     { name: "PLA Ground Force (PLAGF)", role: "Land defence, combined-arms brigades, border security, and territorial operations." },
     { name: "PLA Navy (PLAN)", role: "Coastal defence, far-seas naval presence, aircraft carrier operations, and submarine forces." },

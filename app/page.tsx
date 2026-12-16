@@ -14,7 +14,7 @@ export default function HomePage() {
         <div className="hero-eyebrow"><span className="live-dot"/> AN INTERACTIVE KNOWLEDGE PLATFORM <span className="eyebrow-line"/></div>
         <h1>Make sense of<br/><em>a changing world.</em></h1>
         <p>Read about military technology, countries, history and global affairs in one place, with the context and source limits kept visible.</p>
-        <form action="/explore" className="hero-search"><Search size={19} aria-hidden="true"/><label className="sr-only" htmlFor="atlas-search">Search the Global Defence Atlas</label><input id="atlas-search" name="q" placeholder="Try “aircraft carrier” or “India”"/><button type="submit">Search the atlas <ArrowRight size={16} aria-hidden="true"/></button></form>
+        <form action="/explore" className="hero-search"><Search size={19} aria-hidden="true"/><label className="sr-only" htmlFor="atlas-search">Search the Global Defence Atlas</label><input id="atlas-search" name="q" placeholder="Try Ã¢â‚¬Å“aircraft carrierÃ¢â‚¬Â or Ã¢â‚¬Å“IndiaÃ¢â‚¬Â"/><button type="submit">Search the atlas <ArrowRight size={16} aria-hidden="true"/></button></form>
         <div className="hero-quicklinks"><span>Popular:</span><Link href="/countries">Know your country</Link><Link href="/simulation">Crisis simulations</Link><Link href="/future-warfare">AI & robotics</Link></div>
       </div>
       <div className="hero-stamp"><Globe2 size={17}/><span>GLOBAL<br/>PERSPECTIVE</span></div>
@@ -42,8 +42,8 @@ export default function HomePage() {
 
     <section className="country-feature section-block">
       <div className="country-feature-bg"/>
-      <div className="country-feature-content"><div className="section-kicker light-kicker">COUNTRIES, IN CONTEXT</div><div className="country-feature-title"><h2>Know the place.<br/><em>Understand the choices.</em></h2><span className="country-feature-icon"><Globe2 size={34}/></span></div><p>Look at geography, institutions, society, industry and the armed forces together—then use the source links to check reporting dates and original figures.</p><Link href="/countries" className="light-button">Browse country profiles <ArrowRight size={16}/></Link><div className="country-tags"><span>GEOGRAPHY</span><span>HISTORY</span><span>ECONOMY</span><span>DEFENCE</span><span>DIPLOMACY</span></div></div>
-      <div className="country-feature-side"><div className="mini-world"><div className="mini-world-grid"/><div className="mini-world-dot dot-one"/><div className="mini-world-dot dot-two"/><div className="mini-world-dot dot-three"/><div className="mini-world-label">COUNTRY<br/>EXPLORER</div></div><div className="country-feature-caption"><strong>{countries.length} country profiles</strong><span>Starter reference library · more can be added</span></div></div>
+      <div className="country-feature-content"><div className="section-kicker light-kicker">COUNTRIES, IN CONTEXT</div><div className="country-feature-title"><h2>Know the place.<br/><em>Understand the choices.</em></h2><span className="country-feature-icon"><Globe2 size={34}/></span></div><p>Look at geography, institutions, society, industry and the armed forces togetherÃ¢â‚¬â€then use the source links to check reporting dates and original figures.</p><Link href="/countries" className="light-button">Browse country profiles <ArrowRight size={16}/></Link><div className="country-tags"><span>GEOGRAPHY</span><span>HISTORY</span><span>ECONOMY</span><span>DEFENCE</span><span>DIPLOMACY</span></div></div>
+      <div className="country-feature-side"><div className="mini-world"><div className="mini-world-grid"/><div className="mini-world-dot dot-one"/><div className="mini-world-dot dot-two"/><div className="mini-world-dot dot-three"/><div className="mini-world-label">COUNTRY<br/>EXPLORER</div></div><div className="country-feature-caption"><strong>{countries.length} country profiles</strong><span>Starter reference library Ã‚Â· more can be added</span></div></div>
     </section>
 
     <section className="section-block">
@@ -52,7 +52,7 @@ export default function HomePage() {
     </section>
 
     <section className="section-block split-feature">
-      <div className="future-visual"><img src="https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=1300" alt="Robotics and artificial intelligence technology"/><div className="future-visual-chip"><Bot size={17}/> FUTURE SECURITY</div><div className="future-visual-caption">AI · AUTONOMY · ROBOTICS · SPACE</div></div>
+      <div className="future-visual"><img src="/images/equipment/ai-decision-support.png" alt="Robotics and artificial intelligence technology"/><div className="future-visual-chip"><Bot size={17}/> FUTURE SECURITY</div><div className="future-visual-caption">AI Ã‚Â· AUTONOMY Ã‚Â· ROBOTICS Ã‚Â· SPACE</div></div>
       <div className="split-feature-copy"><div className="section-kicker">WHAT COMES NEXT</div><h2>Warfare is changing.<br/><em>Understand why.</em></h2><p>Explore artificial intelligence, autonomous systems, drones, cyber defence, space security and the ethical questions surrounding emerging technology.</p><ul className="check-list"><li><ShieldCheck size={16}/> Human oversight and accountability</li><li><ShieldCheck size={16}/> Autonomous systems and robotics</li><li><ShieldCheck size={16}/> Cyber, space and information security</li></ul><Link href="/future-warfare" className="primary-button">Explore future warfare <ArrowRight size={16}/></Link></div>
     </section>
 
@@ -66,6 +66,6 @@ export default function HomePage() {
       <div className="card-grid">{countries.slice(0,3).map((country)=><CountryCard key={country.slug} country={country}/>)}</div>
     </section>
 
-    <section className="atlas-cta section-block"><div className="cta-icon"><Sparkles size={24}/></div><div><div className="section-kicker">YOUR LEARNING COMPANION</div><h2>Curious about something?</h2><p>Ask Atlas AI to explain a country, technology, historical event or geopolitical concept in simple language.</p></div><div className="cta-actions"><Link href="/learning" className="primary-button">Visit learning centre <ArrowRight size={16}/></Link><span>Gemini-powered assistant · add your API key to enable chat</span></div></section>
+    <section className="atlas-cta section-block"><div className="cta-icon"><Sparkles size={24}/></div><div><div className="section-kicker">YOUR LEARNING COMPANION</div><h2>Curious about something?</h2><p>Ask Atlas AI to explain a country, technology, historical event or geopolitical concept in simple language.</p></div><div className="cta-actions"><Link href="/learning" className="primary-button">Visit learning centre <ArrowRight size={16}/></Link><span>Gemini-powered assistant Ã‚Â· add your API key to enable chat</span></div></section>
   </>;
 }

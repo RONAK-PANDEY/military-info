@@ -33,6 +33,18 @@ function localKnowledge(query: string) {
 }
 
 export async function POST(request: NextRequest) {
+  const origin = request.headers.get("origin");
+  if (origin) {
+    const configuredBase = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
+    const requestOrigin = `${request.nextUrl.protocol}//${request.nextUrl.host}`;
+    if (configuredBase ? origin !== configuredBase : origin !== requestOrigin) {
+      return NextResponse.json({ error: "This request cannot be accepted from another website." }, { status: 403, headers: { "Cache-Control": "no-store" } });
+    }
+  }
+  if (!request.headers.get("content-type")?.toLowerCase().includes("application/json")) {
+    return NextResponse.json({ error: "Send this request as JSON." }, { status: 415, headers: { "Cache-Control": "no-store" } });
+  }
+
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) return NextResponse.json({ error: "Atlas AI is not configured yet. Add your Gemini key to .env.local as GEMINI_API_KEY, then restart the website." }, { status: 503 });
 
@@ -47,7 +59,9 @@ export async function POST(request: NextRequest) {
 
   try {
     const body = await request.json() as { message?: string; history?: HistoryItem[] };
-    const message = typeof body.message === "string" ? body.message.trim().slice(0, 1200) : "";
+    const message = typeof body.message === "string"
+      ? body.message.replace(/[\u0000-\u001F\u007F]/g, " ").trim().slice(0, 1200)
+      : "";
     if (!message) return NextResponse.json({ error: "Please enter a question." }, { status: 400 });
 
     const history = Array.isArray(body.history) ? body.history.slice(-6).map((item) => ({
@@ -68,7 +82,7 @@ export async function POST(request: NextRequest) {
     });
     const answer = response.text?.trim();
     if (!answer) return NextResponse.json({ error: "Gemini returned an empty answer. Please try again." }, { status: 502 });
-    return NextResponse.json({ answer });
+    return NextResponse.json({ answer }, { headers: { "Cache-Control": "no-store, max-age=0" } });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unknown provider error";
     console.error("Atlas AI request failed:", message);

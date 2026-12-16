@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
   ArrowLeft,
@@ -11,6 +12,18 @@ import {
   Users,
 } from "lucide-react";
 import { countries } from "@/lib/data";
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const country = countries.find((entry) => entry.slug === slug);
+  if (!country) return { title: "Country profile not found" };
+  return {
+    title: `${country.name} | Country Profile`,
+    description: country.overview,
+    alternates: { canonical: `/country/${country.slug}` },
+    openGraph: { title: `${country.name} | Global Defence Atlas`, description: country.overview, type: "article", images: [{ url: country.image, alt: `${country.name} landscape` }] },
+  };
+}
 
 export function generateStaticParams() {
   return countries.map((country) => ({ slug: country.slug }));
@@ -78,6 +91,30 @@ export default async function CountryPage({
               </div>
             ))}
           </div>
+        )}
+
+        {country.inventory && country.inventory.length > 0 && (
+          <section className="country-inventory" aria-labelledby="inventory-heading">
+            <div className="section-heading small-heading">
+              <div>
+                <div className="section-kicker">PUBLIC FORCE ESTIMATE</div>
+                <h2 id="inventory-heading">Military inventory snapshot</h2>
+                <p>Public estimates change by source, reporting date and what each country counts.</p>
+              </div>
+            </div>
+            <div className="inventory-grid">
+              {country.inventory.map((item) => (
+                <article className="inventory-card" key={item.category}>
+                  <span>{item.category}</span>
+                  <strong>{item.value}</strong>
+                  <small>{item.year}</small>
+                  {item.note && <p>{item.note}</p>}
+                  <a href={item.sourceUrl} target="_blank" rel="noreferrer">Source: {item.source}<ArrowUpRight size={13}/></a>
+                </article>
+              ))}
+            </div>
+            <p className="micro-note">These are educational reference estimates, not a live order-of-battle or real-time readiness count. “Operational”, “battle force”, “held” and “inventory” may mean different things across sources.</p>
+          </section>
         )}
 
         <div className="country-layout">

@@ -1,6 +1,13 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowUpRight, Globe2, Handshake, MapPinned, Scale, Ship, TrendingUp } from "lucide-react";
 import { articles } from "@/lib/data";
+
+export const metadata: Metadata = {
+  title: "Geopolitics | Alliances, Trade and Maritime Security",
+  description: "Read context-rich explainers on maritime routes, alliances, trade, borders and international relations.",
+  alternates: { canonical: "/geopolitics" },
+};
 
 const topics = [
   { icon: MapPinned, title: "Geography and power", desc: "How borders, terrain, distance, ports and chokepoints influence national choices." },

@@ -9,13 +9,19 @@ export const russia: Country = {
   currency: "Russian ruble (RUB)",
   languages: "Russian (official)",
   overview: "Spanning eleven time zones across Eurasia, Russia maintains a large nuclear triad, extensive Arctic and Northern Sea Route infrastructure, and a major defence-industrial base.",
-  image: "/images/countries/usa-hero.jpg",
+  image: "/images/equipment/t-90-bhishma.jpg",
   flag: "🇷🇺",
   neighbours: ["China", "Kazakhstan", "Mongolia", "Belarus", "Finland", "Norway", "Georgia", "Azerbaijan", "Ukraine"],
   keyMetrics: [
     { label: "Population", value: "Approx. 146 million", year: "2024" },
     { label: "Land area", value: "17.1 million km²", year: "2024" },
     { label: "Active military", value: "Approx. 1.32 million", year: "2024" },
+  ],
+  inventory: [
+    { category: "Main battle tanks", value: "Several thousand held; readiness varies", year: "2025 estimate", source: "IISS Military Balance", sourceUrl: "https://www.iiss.org/publications/the-military-balance/", note: "Published totals mix active formations, stored equipment and losses." },
+    { category: "Combat aircraft", value: "Approximately 1,500+", year: "2025 estimate", source: "IISS Military Balance", sourceUrl: "https://www.iiss.org/publications/the-military-balance/", note: "Across VKS and naval aviation; availability and losses vary." },
+    { category: "Naval vessels", value: "Over 280 in Russian fleet", year: "2025 estimate", source: "IISS Military Balance", sourceUrl: "https://www.iiss.org/publications/the-military-balance/", note: "Includes auxiliary and coastal vessels depending on classification." },
+    { category: "Nuclear warheads", value: "Approximately 5,459 total inventory", year: "January 2025 estimate", source: "SIPRI Yearbook 2025", sourceUrl: "https://www.sipri.org/yearbook", note: "Includes deployed and reserve categories; not a real-time operational count." },
   ],
   serviceBranches: [
     { name: "Russian Ground Forces", role: "Mechanised, armoured, artillery, and air-defence formations." },

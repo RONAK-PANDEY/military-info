@@ -1,17 +1,18 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, MapPin, Shield, Clock3, ImageIcon } from "lucide-react";
 import type { Country, Equipment, Scenario } from "@/lib/data";
 
 export function EquipmentCard({ item }: { item: Equipment }) {
   return <Link href={`/equipment/${item.slug}`} className="atlas-card equipment-card">
-    <div className="card-image-wrap"><img src={item.image} alt={item.imageAlt} loading="lazy"/><span className="card-category">{item.category}</span></div>
+    <div className="card-image-wrap"><Image src={item.image} alt={item.imageAlt} fill sizes="(max-width: 700px) 50vw, 33vw" style={{ objectFit: "cover" }}/><span className="card-category">{item.category}</span></div>
     <div className="card-body"><h3>{item.name}</h3><p>{item.description}</p><div className="card-meta"><span>{item.origin}</span><span><ArrowUpRight size={15}/></span></div></div>
   </Link>;
 }
 
 export function CountryCard({ country }: { country: Country }) {
   return <Link href={`/country/${country.slug}`} className="atlas-card country-card">
-    <div className="card-image-wrap country-image"><img src={country.image} alt={`${country.name} landscape`} loading="lazy"/><span className="flag-bubble">{country.flag}</span></div>
+    <div className="card-image-wrap country-image"><Image src={country.image} alt={`${country.name} landscape`} fill sizes="(max-width: 700px) 50vw, 33vw" style={{ objectFit: "cover" }}/><span className="flag-bubble">{country.flag}</span></div>
     <div className="card-body"><div className="country-sub"><MapPin size={13}/>{country.region}</div><h3>{country.name}</h3><p>{country.overview}</p><div className="card-meta"><span>Capital: {country.capital}</span><ArrowUpRight size={15}/></div></div>
   </Link>;
 }

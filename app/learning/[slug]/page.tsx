@@ -1,8 +1,16 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowLeft, GraduationCap } from "lucide-react";
 import { courseTracks } from "@/lib/data";
 import LessonPlayer from "@/components/LessonPlayer";
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const track = courseTracks.find((entry) => entry.slug === slug);
+  if (!track) return { title: "Learning track not found" };
+  return { title: `${track.title} | Learning Centre`, description: track.desc, alternates: { canonical: `/learning/${track.slug}` } };
+}
 
 export function generateStaticParams() {
   return courseTracks.map((track) => ({ slug: track.slug }));

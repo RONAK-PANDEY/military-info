@@ -8,6 +8,7 @@ export type {
   Spec,
   Equipment,
   CountryMetric,
+  CountryInventoryItem,
   CountryGalleryItem,
   Country,
   ScenarioOption,
@@ -27,7 +28,7 @@ export const categories = [
     count: `${equipment.filter((e) => e.category === "Firearms").length} profiles`,
     desc: "Pistols, rifles, machine guns and historical designs.",
     icon: "Crosshair",
-    image: "https://images.pexels.com/photos/8108721/pexels-photo-8108721.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    image: "/images/equipment/m4-carbine.png",
     href: "/explore?category=Firearms",
   },
   {
@@ -35,7 +36,7 @@ export const categories = [
     count: `${equipment.filter((e) => e.category === "Land systems").length} profiles`,
     desc: "Tanks, armoured vehicles, artillery and logistics.",
     icon: "Truck",
-    image: "https://images.pexels.com/photos/10983872/pexels-photo-10983872.jpeg?auto=compress&cs=tinysrgb&w=1500",
+    image: "/images/equipment/m1-abrams.jpg",
     href: "/explore?category=Land%20systems",
   },
   {
@@ -43,7 +44,7 @@ export const categories = [
     count: `${equipment.filter((e) => e.category === "Aircraft").length} profiles`,
     desc: "Fighters, bombers, transports and helicopters.",
     icon: "Plane",
-    image: "https://images.pexels.com/photos/16620332/pexels-photo-16620332.jpeg?auto=compress&cs=tinysrgb&w=1500",
+    image: "/images/equipment/f-35-lightning-ii.jpg",
     href: "/explore?category=Aircraft",
   },
   {
@@ -51,7 +52,7 @@ export const categories = [
     count: `${equipment.filter((e) => e.category === "Naval systems").length} profiles`,
     desc: "Carriers, destroyers, frigates and submarines.",
     icon: "Ship",
-    image: "https://images.pexels.com/photos/31301873/pexels-photo-31301873.jpeg?auto=compress&cs=tinysrgb&w=1500",
+    image: "/images/equipment/gerald-r-ford-carrier.jpg",
     href: "/explore?category=Naval%20systems",
   },
   {
@@ -59,7 +60,7 @@ export const categories = [
     count: `${equipment.filter((e) => e.category === "Unmanned systems").length} profiles`,
     desc: "Drones, maritime USVs/UUVs and ground robotics.",
     icon: "Bot",
-    image: "https://images.pexels.com/photos/35846432/pexels-photo-35846432.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    image: "/images/equipment/mq-9-reaper.jpg",
     href: "/explore?category=Unmanned%20systems",
   },
   {
@@ -67,7 +68,7 @@ export const categories = [
     count: `${equipment.filter((e) => e.category === "Defence technology").length} profiles`,
     desc: "Radar, air defence, satellite PNT, cyber and AI.",
     icon: "Radar",
-    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1500&q=85",
+    image: "/images/equipment/aesa-phased-array-radar.jpg",
     href: "/explore?category=Defence%20technology",
   },
 ];

@@ -1,6 +1,13 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { Database, ImageIcon, Search } from "lucide-react";
 import ExploreBrowser from "@/components/ExploreBrowser";
+
+export const metadata: Metadata = {
+  title: "Explore the Atlas | Equipment and Technology",
+  description: "Search and filter military equipment, defence technology and country profiles in the Global Defence Atlas.",
+  alternates: { canonical: "/explore" },
+};
 
 export default async function ExplorePage({ searchParams }: { searchParams: Promise<{ q?: string; category?: string }> }) {
   const params = await searchParams;

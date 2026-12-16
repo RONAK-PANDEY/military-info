@@ -20,6 +20,13 @@ export const india: Country = {
     { label: "Active Military Personnel", value: "~1.45–1.50 million", year: "2025–2026, MoD / IISS" },
     { label: "Defence Budget (BE)", value: "₹6.22 lakh crore (~$75B)", year: "FY2024–25, Union Budget" },
   ],
+  inventory: [
+    { category: "Main battle tanks", value: "Approximately 4,700", year: "2025 estimate", source: "IISS Military Balance / public service figures", sourceUrl: "https://www.iiss.org/publications/the-military-balance/", note: "Inventory estimates vary by active and reserve status." },
+    { category: "Combat aircraft", value: "Approximately 600", year: "2025 estimate", source: "IISS Military Balance", sourceUrl: "https://www.iiss.org/publications/the-military-balance/", note: "Includes in-service fighter and attack aircraft across services." },
+    { category: "Naval vessels", value: "Roughly 150+", year: "2025–2026", source: "Indian Navy / IISS", sourceUrl: "https://www.indiannavy.nic.in/", note: "Includes ships and submarines; counting categories differ by source." },
+    { category: "Nuclear warheads", value: "Approximately 180", year: "January 2025 estimate", source: "SIPRI Yearbook 2025", sourceUrl: "https://www.sipri.org/yearbook", note: "Public estimate, not an operational declaration." },
+    { category: "Attack helicopters", value: "Approximately 60+", year: "2025 estimate", source: "IISS Military Balance", sourceUrl: "https://www.iiss.org/publications/the-military-balance/", note: "Includes attack and armed helicopter variants; exact readiness differs." },
+  ],
   serviceBranches: [
     { name: "Indian Army", role: "Territorial defence across Himalayan, desert, and plain sectors, plus UN peacekeeping and disaster relief." },
     { name: "Indian Navy", role: "Indian Ocean maritime security, carrier aviation, submarine deterrence, and sea-lane protection." },

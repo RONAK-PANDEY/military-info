@@ -154,6 +154,12 @@ export default function CountryExplorer() {
               `${b.neighbours.length} (${b.neighbours.slice(0, 4).join(", ")}${b.neighbours.length > 4 ? "…" : ""})`,
               `${c.neighbours.length} (${c.neighbours.slice(0, 4).join(", ")}${c.neighbours.length > 4 ? "…" : ""})`,
             ],
+            ...["Main battle tanks", "Combat aircraft", "Naval vessels", "Nuclear warheads"].map((category) => [
+              category,
+              a.inventory?.find((item) => item.category === category)?.value || "See profile",
+              b.inventory?.find((item) => item.category === category)?.value || "See profile",
+              c.inventory?.find((item) => item.category === category)?.value || "See profile",
+            ] as [string, string, string, string]),
           ].map((row) => (
             <div className="compare-row three-col" key={row[0]}>
               <strong>{row[0]}</strong>

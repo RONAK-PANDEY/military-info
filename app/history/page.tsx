@@ -1,6 +1,13 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowUpRight, BookOpen, CalendarRange, Landmark } from "lucide-react";
 import { articles } from "@/lib/data";
+
+export const metadata: Metadata = {
+  title: "Military History and Institutional History",
+  description: "Study aviation, naval, nuclear, space and defence-industrial history with evidence and source links.",
+  alternates: { canonical: "/history" },
+};
 
 const eras = [
   { year: "Before 1500", title: "Ancient and medieval worlds", desc: "Early states, empires, fortifications, trade routes and the evolution of organised armed forces." },

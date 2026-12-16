@@ -20,6 +20,13 @@ export const unitedStates: Country = {
     { label: "Active Military Personnel", value: "~1.30 million", year: "2025–2026, US DoD" },
     { label: "Defence Outlays (FY)", value: "~$886B–$895B", year: "FY2024–2025, US DoD / NDAA" },
   ],
+  inventory: [
+    { category: "Main battle tanks", value: "Approximately 2,100 operational", year: "2025 estimate", source: "IISS Military Balance", sourceUrl: "https://www.iiss.org/publications/the-military-balance/", note: "US forces also hold additional stored and reserve vehicles." },
+    { category: "Combat aircraft", value: "Approximately 2,500+", year: "2025 estimate", source: "US Air Force / IISS", sourceUrl: "https://www.af.mil/About-Us/Fact-Sheets/", note: "Across USAF, Navy, Marine Corps and reserve components." },
+    { category: "Naval vessels", value: "Approximately 290 battle force", year: "2025", source: "US Naval Vessel Register / Navy", sourceUrl: "https://www.nvr.navy.mil/", note: "Counts commissioned battle-force ships and are revised continuously." },
+    { category: "Nuclear warheads", value: "Approximately 5,177 total inventory", year: "January 2025 estimate", source: "Federation of American Scientists / SIPRI", sourceUrl: "https://www.sipri.org/yearbook", note: "Includes deployed and reserve stockpile categories; not a current operational count." },
+    { category: "Attack helicopters", value: "Approximately 900+", year: "2025 estimate", source: "IISS Military Balance", sourceUrl: "https://www.iiss.org/publications/the-military-balance/", note: "Includes Army, Navy and Marine Corps types across variants." },
+  ],
   serviceBranches: [
     { name: "United States Army", role: "Land warfare, ground force readiness, armoured and airborne formations, and expeditionary logistics." },
     { name: "United States Navy", role: "Maritime security, carrier strike groups, undersea deterrence, and sea-lane protection across global oceans." },

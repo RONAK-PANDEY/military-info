@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Bookmark, CheckCircle2 } from "lucide-react";
 import type { Article } from "@/lib/types";
 import { countries } from "@/lib/data";
+import StructuredData from "@/components/StructuredData";
 
 export default function ArticleDetailView({
   article,
@@ -60,6 +61,15 @@ export default function ArticleDetailView({
 
   return (
     <>
+      <StructuredData data={{
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: article.title,
+        description: article.subtitle,
+        dateModified: article.updatedAt,
+        image: article.image,
+        publisher: { "@type": "Organization", name: "Global Defence Atlas" },
+      }} />
       <div className="reading-progress" aria-hidden="true"><span style={{ width: `${progress}%` }}/></div>
       <div className="detail-topline">
         <Link href={backHref}>

@@ -1,8 +1,21 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, CalendarDays, Camera, Globe2, Ruler, ShieldCheck } from "lucide-react";
 import { equipment } from "@/lib/data";
 import { EquipmentCard } from "@/components/Cards";
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const item = equipment.find((entry) => entry.slug === slug);
+  if (!item) return { title: "Equipment profile not found" };
+  return {
+    title: `${item.name} | Global Defence Atlas`,
+    description: item.description,
+    alternates: { canonical: `/equipment/${item.slug}` },
+    openGraph: { title: item.name, description: item.description, type: "article", images: [{ url: item.image, alt: item.imageAlt }] },
+  };
+}
 
 export function generateStaticParams() {
   return equipment.map((item) => ({ slug: item.slug }));

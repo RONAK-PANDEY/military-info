@@ -33,6 +33,15 @@ export type CountryMetric = {
   year: string;
 };
 
+export type CountryInventoryItem = {
+  category: "Main battle tanks" | "Combat aircraft" | "Naval vessels" | "Nuclear warheads" | "Attack helicopters" | "Artillery systems" | "Unmanned aircraft";
+  value: string;
+  year: string;
+  source: string;
+  sourceUrl: string;
+  note?: string;
+};
+
 export type CountryGalleryItem = {
   src: string;
   alt: string;
@@ -52,6 +61,7 @@ export type Country = {
   flag: string;
   neighbours: string[];
   keyMetrics?: CountryMetric[];
+  inventory?: CountryInventoryItem[];
   serviceBranches?: { name: string; role: string }[];
   gallery?: CountryGalleryItem[];
   sections: { title: string; summary: string; bullets: string[] }[];

@@ -1,6 +1,13 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowUpRight, BookOpen, BrainCircuit, GraduationCap, MessageCircle, Search } from "lucide-react";
 import { courseTracks, learningTopics } from "@/lib/data";
+
+export const metadata: Metadata = {
+  title: "Learning Centre | Clear Strategic Explanations",
+  description: "Study military technology, geopolitics, strategy and AI with short lessons and knowledge checks.",
+  alternates: { canonical: "/learning" },
+};
 
 export default function LearningPage() {
   const lessonCount = courseTracks.reduce((total, track) => total + track.lessons.length, 0);

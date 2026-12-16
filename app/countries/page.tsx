@@ -1,7 +1,14 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { Globe2, Map, Scale } from "lucide-react";
 import CountryExplorer from "@/components/CountryExplorer";
 import WorldMapExplorer from "@/components/WorldMapExplorer";
+
+export const metadata: Metadata = {
+  title: "Country Profiles and Comparison",
+  description: "Explore country geography, government, economy, armed forces and international relationships, with side-by-side comparison.",
+  alternates: { canonical: "/countries" },
+};
 
 export default function CountriesPage() {
   return <>

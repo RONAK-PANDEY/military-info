@@ -1,7 +1,14 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { Activity, ArrowRight, ShieldCheck } from "lucide-react";
 import { scenarios } from "@/lib/data";
 import { ScenarioCard } from "@/components/Cards";
+
+export const metadata: Metadata = {
+  title: "Fictional Crisis Simulations",
+  description: "Practice decisions about uncertainty, diplomacy, human oversight and civilian protection in fictional crisis scenarios.",
+  alternates: { canonical: "/simulation" },
+};
 
 export default function SimulationIndexPage() {
   const categoryCount = new Set(scenarios.map((scenario) => scenario.category)).size;

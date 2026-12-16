@@ -1,8 +1,21 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Clock3, ShieldCheck } from "lucide-react";
 import { scenarios } from "@/lib/data";
 import SimulationPlayer from "@/components/SimulationPlayer";
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const scenario = scenarios.find((entry) => entry.slug === slug);
+  if (!scenario) return { title: "Simulation not found" };
+  return {
+    title: `${scenario.title} | Crisis Simulation`,
+    description: scenario.summary,
+    alternates: { canonical: `/simulation/${scenario.slug}` },
+    openGraph: { title: `${scenario.title} | Global Defence Atlas`, description: scenario.summary, type: "article", images: [{ url: scenario.image, alt: `${scenario.title} simulation` }] },
+  };
+}
 
 export function generateStaticParams() { return scenarios.map(s=>({slug:s.slug})); }
 export default async function ScenarioPage({params}:{params:Promise<{slug:string}>}) {

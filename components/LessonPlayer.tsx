@@ -1,21 +1,39 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CheckCircle2, Clock } from "lucide-react";
 import type { Lesson } from "@/lib/types";
 
 export default function LessonPlayer({ lessons }: { lessons: Lesson[] }) {
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [completed, setCompleted] = useState<Record<string, boolean>>({});
+  const [answerMessage, setAnswerMessage] = useState("");
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(window.localStorage.getItem("atlas-learning-progress") || "{}") as { answers?: Record<string, number>; completed?: Record<string, boolean> };
+      setAnswers(saved.answers || {});
+      setCompleted(saved.completed || {});
+    } catch {
+      window.localStorage.removeItem("atlas-learning-progress");
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!answerMessage) return;
+    const timeout = window.setTimeout(() => setAnswerMessage(""), 2400);
+    return () => window.clearTimeout(timeout);
+  }, [answerMessage]);
 
   const completedCount = Object.values(completed).filter(Boolean).length;
 
   return (
     <>
-      <div className="result-caption" style={{ marginBottom: 16 }}>
+      <div className="result-caption" aria-live="polite" style={{ marginBottom: 16 }}>
         Track progress: <strong>{completedCount}</strong> of <strong>{lessons.length}</strong>{" "}
         lessons completed
       </div>
+      {answerMessage && <div className="lesson-status" role="status">{answerMessage}</div>}
       <div className="lesson-grid">
         {lessons.map((lesson, idx) => {
           const picked = answers[lesson.id];
@@ -62,9 +80,16 @@ export default function LessonPlayer({ lessons }: { lessons: Lesson[] }) {
                         key={opt}
                         className={cls}
                         onClick={() => {
-                          setAnswers((prev) => ({ ...prev, [lesson.id]: optIdx }));
+                          const nextAnswers = { ...answers, [lesson.id]: optIdx };
+                          setAnswers(nextAnswers);
                           if (optIdx === lesson.quiz.correctIndex) {
-                            setCompleted((prev) => ({ ...prev, [lesson.id]: true }));
+                            const nextCompleted = { ...completed, [lesson.id]: true };
+                            setCompleted(nextCompleted);
+                            window.localStorage.setItem("atlas-learning-progress", JSON.stringify({ answers: nextAnswers, completed: nextCompleted }));
+                            setAnswerMessage("Correct. This lesson has been saved in your progress.");
+                          } else {
+                            window.localStorage.setItem("atlas-learning-progress", JSON.stringify({ answers: nextAnswers, completed }));
+                            setAnswerMessage("Not quite. Review the explanation and try another answer.");
                           }
                         }}
                       >

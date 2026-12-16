@@ -1,3 +1,3 @@
 import Link from "next/link";
 import { Search } from "lucide-react";
-export default function NotFound(){return <section className="empty-state" style={{margin:"90px auto",maxWidth:600,padding:30}}><Search size={30}/><h3>Page not found</h3><p>The entry may not exist in this starter library yet.</p><Link href="/explore" className="primary-button">Explore the atlas</Link></section>}
+export default function NotFound(){return <section className="empty-state not-found-state"><Search size={30} aria-hidden="true"/><span className="section-kicker">404 · PAGE NOT FOUND</span><h1>That entry is not here.</h1><p>It may have moved, or it may not be in the atlas yet. Search the reference library or return to the countries and learning sections.</p><div className="not-found-actions"><Link href="/explore" className="primary-button">Search the atlas</Link><Link href="/" className="secondary-button">Return home</Link></div></section>}

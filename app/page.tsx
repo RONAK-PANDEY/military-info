@@ -22,7 +22,7 @@ export default function HomePage() {
     </section>
 
     <section className="section-block intro-block">
-      <div class="intro-lead"><div className="section-kicker">THE KNOWLEDGE ATLAS</div><h2>Follow a subject.<br/><span>See the wider context.</span></h2></div>
+      <div className="intro-lead"><div className="section-kicker">THE KNOWLEDGE ATLAS</div><h2>Follow a subject.<br/><span>See the wider context.</span></h2></div>
       <div className="intro-copy"><p>Start with a platform, country or idea. Move through its history, capabilities, institutions and wider geopolitical setting without losing the thread.</p><Link href="/explore" className="text-link">Browse the reference library <ArrowUpRight size={16}/></Link></div>
     </section>
 

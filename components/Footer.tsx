@@ -6,7 +6,7 @@ export default function Footer() {
   const formatted = new Intl.DateTimeFormat("en-IN", { day: "2-digit", month: "long", year: "numeric", timeZone: "Asia/Kolkata" }).format(buildDate);
   return <footer className="site-footer">
     <div className="footer-top">
-      <div className="footer-brand"><span className="brand-mark"><Globe2 size={21}/></span><div><strong>GLOBAL DEFENCE ATLAS</strong><p>Military knowledge. Global context. Better understanding.</p></div></div>
+      <div className="footer-brand"><span className="brand-mark"><Globe2 size={21}/></span><div><strong>GLOBAL DEFENCE ATLAS</strong><p>Public facts, measured context and safer questions.</p></div></div>
       <div className="footer-links"><Link href="/explore">Explore</Link><Link href="/countries">Countries</Link><Link href="/simulation">Simulation lab</Link><Link href="/learning">Learning centre</Link></div>
     </div>
     <div className="footer-bottom">

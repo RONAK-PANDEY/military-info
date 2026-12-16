@@ -501,7 +501,7 @@ export const aircraftExtra: Equipment[] = [
     introduced: "2022",
     weight: "5,800 kg (max takeoff weight)",
     description: "Indigenous Indian twin-engine attack helicopter specifically engineered for high-altitude Himalayan combat.",
-    image: IMG, imageAlt: "HAL LCH Prachand attack helicopter", imageCredit: CREDIT,
+    image: "/images/equipment/lch-prachand.jpg", imageAlt: "HAL LCH Prachand attack helicopter", imageCredit: "Illustrative render (Atlas)",
     operators: ["India (Indian Air Force, Indian Army)"],
     quickFacts: [{ label: "Service ceiling", value: "6,500 m (21,300 ft)" }, { label: "Crew", value: "2 (tandem)" }, { label: "Gun", value: "20 mm M621 turret" }],
     specifications: [
@@ -573,7 +573,7 @@ export const aircraftExtra: Equipment[] = [
     introduced: "2020",
     weight: "Approx. 35,000 kg (max takeoff weight)",
     description: "Russia's twin-engine stealth fighter featuring thrust-vectoring, internal weapons bays, and S-70 teaming.",
-    image: IMG, imageAlt: "Sukhoi Su-57 Felon fighter", imageCredit: CREDIT,
+    image: "/images/equipment/su-57-felon.jpg", imageAlt: "Sukhoi Su-57 Felon fighter", imageCredit: "Illustrative render (Atlas)",
     operators: ["Russia (Aerospace Forces)"],
     quickFacts: [{ label: "Speed", value: "Mach 2+" }, { label: "Sensors", value: "N036 Byelka AESA radar" }, { label: "Teaming", value: "S-70 Okhotnik-B" }],
     specifications: [

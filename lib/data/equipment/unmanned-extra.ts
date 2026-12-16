@@ -115,7 +115,7 @@ export const unmannedExtra: Equipment[] = [
     introduced: "In development (SWiFT demonstrator flown 2022)",
     weight: "Not publicly confirmed",
     description: "Indigenous Indian stealth flying-wing unmanned combat aerial vehicle designed for deep-penetration strike and SEAD missions.",
-    image: IMG, imageAlt: "DRDO Ghatak stealth UCAV concept", imageCredit: CREDIT,
+    image: "/images/equipment/drdo-ghatak.jpg", imageAlt: "DRDO Ghatak stealth UCAV concept", imageCredit: "Illustrative render (Atlas)",
     operators: ["India (Indian Air Force planned)"],
     quickFacts: [{ label: "Origin", value: "India" }, { label: "Configuration", value: "Tailless flying wing" }, { label: "Weapons", value: "Internal weapons bay" }],
     specifications: [

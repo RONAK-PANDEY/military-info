@@ -309,7 +309,7 @@ export const landExtra: Equipment[] = [
     introduced: "2024 (trials)",
     weight: "25 tonnes",
     description: "Air-transportable 25-tonne amphibious light tank engineered for high-altitude Himalayan operations.",
-    image: IMG, imageAlt: "Zorawar light tank", imageCredit: CREDIT,
+    image: "/images/equipment/zorawar-tank.jpg", imageAlt: "Zorawar light tank", imageCredit: "Illustrative render (Atlas)",
     operators: ["India (Indian Army trials)"],
     quickFacts: [{ label: "Weight", value: "25 tonnes" }, { label: "Main gun", value: "105 mm rifled gun" }, { label: "Air-lift", value: "C-17 Globemaster III" }],
     specifications: [

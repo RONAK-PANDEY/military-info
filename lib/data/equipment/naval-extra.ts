@@ -426,7 +426,7 @@ export const navalExtra: Equipment[] = [
     introduced: "2025 (lead ship commissioning)",
     weight: "Approx. 6,670 tonnes (full load)",
     description: "Next-generation Indian stealth frigate armed with BrahMos supersonic cruise missiles and Barak-8 SAMs.",
-    image: IMG_SHIP, imageAlt: "Nilgiri-class stealth frigate", imageCredit: CREDIT,
+    image: "/images/equipment/nilgiri-frigate.jpg", imageAlt: "Nilgiri-class stealth frigate", imageCredit: "Illustrative render (Atlas)",
     operators: ["India (Indian Navy)"],
     quickFacts: [{ label: "Displacement", value: "6,670 tonnes" }, { label: "Missiles", value: "BrahMos + Barak-8" }, { label: "Ships", value: "7 planned" }],
     specifications: [

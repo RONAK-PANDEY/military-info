@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Clock } from "lucide-react";
 import { articles, equipment } from "@/lib/data";
 
-const LAST_UPDATED_LABEL = "2026-12-16 · 19:22 IST";
+const LAST_UPDATED_LABEL = "2026-12-16 · 20:02 IST";
 
 type WhatsNewItem = {
   title: string;
@@ -50,6 +50,14 @@ export function WhatsNewSection() {
           <Clock size={15} />
           Last updated: {LAST_UPDATED_LABEL}
         </span>
+      </div>
+
+      <div className="country-tags" style={{ marginBottom: "1.25rem" }}>
+        <Link href="/history">OPERATIONS &amp; HISTORY</Link>
+        <Link href="/geopolitics">GEOPOLITICS</Link>
+        <Link href="/future-warfare">FUTURE WARFARE</Link>
+        <Link href="/explore">DRONES &amp; ARSENAL</Link>
+        <Link href="/countries">COUNTRIES</Link>
       </div>
 
       <div className="simulation-mini-grid">

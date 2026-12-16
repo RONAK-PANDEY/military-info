@@ -5,8 +5,8 @@ import { ArrowUpRight, Bot, BrainCircuit, Cpu, Radar, Satellite, ShieldCheck, Wa
 import { articles } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Future Warfare, AI and Emerging Technology",
-  description: "Explore AI, autonomy, space, cyber resilience, quantum technology and the policy questions around emerging systems.",
+  title: "Future Technology and Security",
+  description: "Read about military autonomy, drones, space, cyber security and the public questions around emerging systems.",
   alternates: { canonical: "/future-warfare" },
 };
 
@@ -25,27 +25,27 @@ export default function FutureWarfarePage() {
   return (
     <>
       <section className="future-hero page-hero">
-        <div className="section-kicker light-kicker">EMERGING DEFENCE &amp; SECURITY TECHNOLOGY</div>
+        <div className="section-kicker light-kicker">TECHNOLOGY &amp; PUBLIC POLICY</div>
         <h1>
-          The future is
+          New systems.
           <br />
-          <em>already changing.</em>
+          <em>Old questions of control.</em>
         </h1>
         <p>
-          Explore emerging military technologies through engineering, policy, ethics and public
-          research. Understand both the promise and the risks.
+          Prototypes make bold claims. This section looks at what is publicly known, what remains
+          uncertain and who is responsible when a system is used.
         </p>
         <Link href="/simulation" className="light-button">
-          Explore AI and crisis simulations <ArrowUpRight size={16} />
+          Try a fictional scenario <ArrowUpRight size={16} />
         </Link>
       </section>
 
       <section className="section-block page-content-block">
         <div className="section-heading">
           <div>
-            <div className="section-kicker">EMERGING DOMAIN BRIEFINGS ({futureArticles.length})</div>
-            <h2>Deep-dive technology articles</h2>
-            <p>Engineering, policy, and safety perspectives on AI, space, cyber, subsea cables, and quantum tech.</p>
+            <div className="section-kicker">ARTICLES ({futureArticles.length})</div>
+            <h2>Read the technology briefings</h2>
+            <p>Public research, policy choices and safety questions around emerging systems.</p>
           </div>
         </div>
 
@@ -67,9 +67,9 @@ export default function FutureWarfarePage() {
 
         <div className="section-heading">
           <div>
-            <div className="section-kicker">FUTURE TECHNOLOGY LIBRARY</div>
-            <h2>Six areas to explore</h2>
-            <p>Each topic explains the concept simply and identifies the main policy debates.</p>
+            <div className="section-kicker">TOPICS IN THIS SECTION</div>
+            <h2>What the pages cover</h2>
+            <p>Each topic starts with the public record and names the questions still open.</p>
           </div>
           <Cpu size={25} className="section-heading-icon" />
         </div>

@@ -1,18 +1,46 @@
 import Link from "next/link";
-import { Globe2, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
+import { siteUpdatedAt } from "@/lib/data";
+import { CONTACT_EMAIL } from "@/lib/site-config";
 
 export default function Footer() {
-  const buildDate = new Date(process.env.NEXT_PUBLIC_SITE_UPDATED_AT || new Date().toISOString());
-  const formatted = new Intl.DateTimeFormat("en-IN", { day: "2-digit", month: "long", year: "numeric", timeZone: "Asia/Kolkata" }).format(buildDate);
-  return <footer className="site-footer">
-    <div className="footer-top">
-      <div className="footer-brand"><span className="brand-mark"><Globe2 size={21}/></span><div><strong>GLOBAL DEFENCE ATLAS</strong><p>Public facts, measured context and safer questions.</p></div></div>
-      <div className="footer-links"><Link href="/explore">Explore</Link><Link href="/countries">Countries</Link><Link href="/simulation">Simulation lab</Link><Link href="/learning">Learning centre</Link></div>
-    </div>
-    <div className="footer-bottom">
-      <span>© {new Date().getFullYear()} Global Defence Atlas · Educational reference platform</span>
-      <span className="updated-pill"><span className="live-dot"/> Site updated: {formatted}</span>
-    </div>
-    <div className="footer-note"><ShieldCheck size={14}/> Educational content only. Equipment pages describe publicly documented history and characteristics; simulations are fictional and focused on risk reduction and civilian protection.</div>
-  </footer>;
+  const updatedDate = new Date(`${siteUpdatedAt}T00:00:00Z`);
+  const formatted = new Intl.DateTimeFormat("en-IN", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(updatedDate);
+
+  return (
+    <footer className="site-footer">
+      <div className="footer-top">
+        <div className="footer-brand">
+          <span className="brand-mark" aria-hidden="true">G</span>
+          <div>
+            <strong>GLOBAL DEFENCE ATLAS</strong>
+            <p>Public sources. Dated claims. Room for uncertainty.</p>
+          </div>
+        </div>
+        <nav className="footer-links" aria-label="Footer navigation">
+          <Link href="/explore">Reference library</Link>
+          <Link href="/countries">Country profiles</Link>
+          <Link href="/simulation">Scenarios</Link>
+          <Link href="/learning">Lessons</Link>
+          <a href={`mailto:${CONTACT_EMAIL}`}>Email the editor</a>
+        </nav>
+      </div>
+      <div className="footer-bottom">
+        <span>© {new Date().getFullYear()} Global Defence Atlas</span>
+        <span className="updated-pill">
+          <span className="live-dot" /> Content reviewed through {formatted}
+        </span>
+      </div>
+      <div className="footer-note">
+        <ShieldCheck size={14} />
+        Educational reference only. Estimates are not live inventories; scenarios
+        are fictional.
+      </div>
+    </footer>
+  );
 }

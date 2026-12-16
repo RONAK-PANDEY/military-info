@@ -1,79 +1,46 @@
-# Global Defence & Geopolitics Knowledge Atlas
+# Global Defence Atlas
 
-A visual-first educational encyclopedia for military technology, country profiles, geopolitics, military history, future security and fictional crisis simulations.
-
-## Requirements
-
-- Node.js 22 or newer (required by the current Google Gen AI JavaScript SDK major version)
-- npm
-- A Gemini API key only if you want to use Atlas AI
+A public-source reference for military equipment, four country profiles, geopolitics and history. Dates, estimates and source links appear with the relevant entries.
 
 ## Run locally
 
-1. Extract the project ZIP.
-2. Open a terminal in the `global-defence-atlas` folder.
-3. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-4. Open `.env.local` and add your Gemini key:
-
-   ```env
-   GEMINI_API_KEY=your_key_here
-   GEMINI_MODEL=gemini-3.8-flash
-   ```
-
-   Get a key from https://aistudio.google.com/apikey. The chatbot returns a setup message until a key is supplied. The key is read only by the server and is never sent to the browser. Gemini free-tier quotas and model availability can change. Google states that free-tier content may be used to improve its products, so do not send private, sensitive or confidential information through the chatbot; review Google's current terms and privacy settings.
-
-5. Start the website:
-
-   ```bash
-   npm run dev
-   ```
-
-6. Open http://localhost:3000.
-
-On Windows, you can also double-click `START-WEBSITE-WINDOWS.bat`; it checks for Node/npm, installs packages if needed and starts the development server.
-
-For deployment, set `NEXT_PUBLIC_SITE_URL=https://your-domain` in the hosting environment so the generated sitemap and robots file use your real domain.
-
-## Production build
+Requirements: Node.js 20.9 or newer and npm.
 
 ```bash
-npm run build
-npm run start
+npm install
+npm run dev
 ```
 
-## What is included
+Open http://localhost:3000. No API key, account or public domain is needed for local use.
 
-- Responsive homepage and global search
-- Explore library with equipment and technology cards
-- Individual object profiles with a primary photograph, quick facts, specifications, concise history and sources
-- Know Your Country country dashboard and country comparison
-- Geopolitics, history, future warfare and learning sections
-- Four interactive educational crisis simulations
-- Atlas AI chat route using the official `@google/genai` SDK
-- Last site build date and individual content update dates
-- Local authored reference content in `lib/data.ts`
+On Windows, `START-WEBSITE-WINDOWS.bat` can install dependencies and start the site.
 
-## Content and update dates
+## Checks
 
-The application includes working pages and interactive features across all major modules. Country coverage is intentionally limited to four fully authored profiles: India, United States, China and Russian Federation. Equipment and article records are maintained in `lib/data.ts` and split data modules. Expand and verify records using `CONTENT_GUIDE.md`. Update each record's `updatedAt` date after material revisions. Do not present estimates as confirmed figures: include a source and reporting date.
+```bash
+npm run typecheck
+npm run validate:data
+npm run check
+```
 
-## Images and licensing
+`npm run check` runs the TypeScript check, content and image validation, then a production build. To check important routes, run `npm run smoke:routes` while the production server is running.
 
-The UI uses local equipment and country images with the existing attribution pipeline. Equipment entries receive exact local paths and source metadata from `lib/data/equipment/image-manifest.ts`. Never assume an image found through a search engine is free to reuse.
+## What's in the atlas
 
-## Gemini privacy and free-tier notes
+- 177 equipment profiles with local images, public-source references and image credits
+- Country profiles for India, the United States, China and the Russian Federation
+- Geopolitics, history and future-technology explainers
+- Short lessons and fictional decision scenarios
+- A “What's New” feed that sorts dated country, article and equipment edits and displays their images
 
-Atlas AI sends the visitor question and limited recent chat history to Google Gemini through the server-side API route. Google's free-tier terms currently state that submitted content may be used to improve its products. Do not enter personal, sensitive, confidential or private information. Check Google's current terms, model availability and free-tier quota before public deployment.
+There is no live news feed. The feed changes when an editor adds or materially revises a record and updates its `updatedAt` date.
 
-## Safety and accuracy
+## Editing content and images
 
-This is an educational reference site. Keep equipment entries focused on identification, history, broad roles and publicly documented specifications. Keep simulations fictional and focused on uncertainty, diplomacy, humanitarian impact, critical infrastructure and preventing escalation. Do not add construction instructions, targeting support, sensitive operational details or real-time deployment data.
+Use [CONTENT_GUIDE.md](./CONTENT_GUIDE.md) when adding or revising records. Keep estimates dated, link claims to sources, and describe each image accurately. The update feed uses the record's local image and alt text; equipment pages also show available image credits.
 
-## Important production note
+The site is an educational reference, not a live operational picture. Do not add real-time deployment or readiness information, or instructions for weapon construction or use. Scenario outcomes are fictional, not forecasts.
 
-This starter uses local TypeScript data and does not require PostgreSQL or a CMS account. It is immediately runnable and can be expanded later with a database and content-management system. Protect the Gemini endpoint with authentication, rate limits and monitoring before making the site public.
+## Contact
+
+For a correction, include the page and a source: [mastertechnical722@gmail.com](mailto:mastertechnical722@gmail.com).

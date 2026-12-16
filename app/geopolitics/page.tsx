@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const topics = [
   { icon: MapPinned, title: "Geography and power", desc: "How borders, terrain, distance, ports and chokepoints influence national choices." },
   { icon: Handshake, title: "Alliances and institutions", desc: "Understand NATO, the UN, BRICS, QUAD, AUKUS, SCO and regional organisations." },
-  { icon: Ship, title: "Maritime geopolitics", desc: "Explore sea lanes, exclusive economic zones, maritime law and strategic waterways." },
+  { icon: Ship, title: "Maritime geopolitics", desc: "Sea lanes, exclusive economic zones, maritime law and strategic waterways." },
   { icon: TrendingUp, title: "Trade and resources", desc: "Energy security, minerals, food systems, supply chains and economic interdependence." },
   { icon: Scale, title: "Diplomacy and international law", desc: "Treaties, negotiations, sanctions, mediation and international legal frameworks." },
   { icon: Globe2, title: "Regional relationships", desc: "Study how countries cooperate, compete and manage disputes with their neighbours." },
@@ -32,11 +32,11 @@ export default function GeopoliticsPage() {
           <em>world&apos;s relationships.</em>
         </h1>
         <p>
-          Geopolitics connects geography, economics, history, national interests and diplomacy.
-          Learn why places matter and how decisions ripple across borders.
+          Read how geography, trade, alliances and national interests shape decisions across
+          borders. The briefings distinguish public evidence from interpretation.
         </p>
         <Link href="/countries" className="light-button">
-          Explore USA, China &amp; India profiles <ArrowUpRight size={16} />
+          Compare the four country profiles <ArrowUpRight size={16} />
         </Link>
       </section>
 
@@ -44,8 +44,8 @@ export default function GeopoliticsPage() {
         <div className="section-heading">
           <div>
             <div className="section-kicker">DEEP-DIVE BRIEFINGS ({geoArticles.length})</div>
-            <h2>Geopolitics articles</h2>
-            <p>Focused explainers on maritime chokepoints, alliances, supply chains, and USA–China–India dynamics.</p>
+            <h2>Briefings on borders, trade and power</h2>
+            <p>Use a briefing to get oriented, then check its links before relying on a claim.</p>
           </div>
         </div>
 
@@ -68,8 +68,8 @@ export default function GeopoliticsPage() {
         <div className="section-heading">
           <div>
             <div className="section-kicker">CORE KNOWLEDGE AREAS</div>
-            <h2>Explore geopolitics</h2>
-            <p>Short explainers first, deeper analysis when you need it.</p>
+            <h2>What the briefings cover</h2>
+            <p>Places, institutions and interests that shape decisions between countries.</p>
           </div>
         </div>
         <div className="topic-grid">
@@ -99,8 +99,8 @@ export default function GeopoliticsPage() {
         <div className="callout-panel">
           <div className="callout-icon"><Scale size={22} /></div>
           <div>
-            <strong>Balanced research standard</strong>
-            <p>Present competing claims fairly, separate evidence from interpretation, date current information and include humanitarian consequences.</p>
+            <strong>Claims need context</strong>
+            <p>We separate a sourced fact from an interpretation, date changing figures and note when credible sources disagree.</p>
           </div>
         </div>
       </section>

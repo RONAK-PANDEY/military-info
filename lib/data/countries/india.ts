@@ -9,7 +9,7 @@ export const india: Country = {
   currency: "Indian Rupee (INR)",
   languages: "Hindi and English for Union official purposes; 22 Eighth Schedule languages",
   flag: "🇮🇳",
-  image: "/images/countries/india-hero.jpg",
+  image: "/images/countries/india-arjun-mk1a.jpg",
   neighbours: ["Pakistan", "China", "Nepal", "Bhutan", "Bangladesh", "Myanmar"],
   overview:
     "India is the world's most populous nation and largest parliamentary democracy, located at the heart of the Indian Ocean region. It combines a fast-growing services, digital, and manufacturing economy with an indigenous space programme, modernising armed forces, and multi-aligned global diplomacy.",
@@ -55,14 +55,11 @@ export const india: Country = {
   ],
   gallery: [
     {
-      src: "/images/countries/india-hero.jpg",
-      alt: "New Delhi Kartavya Path and India Gate at sunrise",
-      caption: "Kartavya Path, North and South Block, and India Gate in New Delhi at sunrise.",
-    },
-    {
-      src: "/images/countries/india-isro-maritime.jpg",
-      alt: "Indian coastal spaceport and Indian Ocean maritime vessels",
-      caption: "Coastal heavy-lift launchpad and Indian Ocean maritime patrol vessels.",
+      src: "/images/countries/india-arjun-mk1a.jpg",
+      alt: "Indian Arjun Mk1A main battle tank during field trials",
+      caption: "An Arjun Mk1A during field trials.",
+      credit: "DRDO (GODL-India)",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Arjun_MK1A_field_trials.jpg",
     },
   ],
   sections: [

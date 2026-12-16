@@ -3,16 +3,16 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Search, Menu, X, Globe2, ChevronDown, Moon, Sun } from "lucide-react";
+import { Search, Menu, X, ChevronDown, Moon, Sun } from "lucide-react";
 
 const nav = [
-  { label: "Explore", href: "/explore" },
-  { label: "Know your country", href: "/countries" },
+  { label: "Reference", href: "/explore" },
+  { label: "Countries", href: "/countries" },
   { label: "Geopolitics", href: "/geopolitics" },
   { label: "History", href: "/history" },
-  { label: "Future warfare", href: "/future-warfare" },
-  { label: "Simulation lab", href: "/simulation" },
-  { label: "Learn", href: "/learning" }
+  { label: "Future tech", href: "/future-warfare" },
+  { label: "Scenarios", href: "/simulation" },
+  { label: "Lessons", href: "/learning" }
 ];
 
 export default function SiteHeader() {
@@ -65,7 +65,7 @@ export default function SiteHeader() {
     <header className="site-header">
       <div className="header-inner">
         <Link href="/" className="brand" aria-label="Global Defence Atlas home">
-          <span className="brand-mark"><Globe2 size={22} strokeWidth={1.8}/></span>
+          <span className="brand-mark" aria-hidden="true">G</span>
           <span className="brand-copy"><strong>GLOBAL DEFENCE</strong><small>KNOWLEDGE ATLAS</small></span>
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
@@ -80,14 +80,14 @@ export default function SiteHeader() {
           </button>
           <form className="header-search" onSubmit={search}>
             <Search size={16}/>
-            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search atlas..." aria-label="Search the atlas"/>
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search the library" aria-label="Search the reference library"/>
             <kbd>↵</kbd>
           </form>
           <button className="mobile-menu-button" aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => setMobileOpen(!mobileOpen)}>{mobileOpen ? <X/> : <Menu/>}</button>
         </div>
       </div>
       {mobileOpen && <div className="mobile-nav" id="mobile-navigation">
-        <form className="mobile-search" onSubmit={search}><Search size={17}/><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search equipment, countries, topics..."/><button type="submit">Search</button></form>
+        <form className="mobile-search" onSubmit={search}><Search size={17}/><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search equipment, countries, topics..." aria-label="Search the reference library"/><button type="submit">Search records</button></form>
         {nav.map((item) => <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)}>{item.label}<ChevronDown size={15}/></Link>)}
       </div>}
     </header>

@@ -25,27 +25,27 @@ export default function HistoryPage() {
   return (
     <>
       <section className="history-hero page-hero">
-        <div className="section-kicker light-kicker">HISTORICAL KNOWLEDGE ARCHIVE</div>
+        <div className="section-kicker light-kicker">HISTORY &amp; INSTITUTIONS</div>
         <h1>
-          History explains
+          The past keeps
           <br />
-          <em>the present.</em>
+          <em>showing up.</em>
         </h1>
         <p>
-          Explore how societies, technology, geography and political decisions shaped the conflicts
-          and institutions of today.
+          Weapons, borders and institutions carry decisions made long ago. These articles trace
+          some of those choices without turning wars into scoreboards.
         </p>
         <Link href="/learning" className="light-button">
-          Explore learning centre <ArrowUpRight size={16} />
+          Browse the lesson paths <ArrowUpRight size={16} />
         </Link>
       </section>
 
       <section className="section-block page-content-block">
         <div className="section-heading">
           <div>
-            <div className="section-kicker">HISTORICAL CASE STUDIES ({historyArticles.length})</div>
-            <h2>Technology &amp; institutional history</h2>
-            <p>How aviation, naval fleets, radar, spaceflight, and national defence industries evolved.</p>
+            <div className="section-kicker">HISTORICAL ARTICLES ({historyArticles.length})</div>
+            <h2>Institutions and technology over time</h2>
+            <p>Read how aviation, navies, radar, spaceflight and defence industries changed.</p>
           </div>
         </div>
 
@@ -67,9 +67,9 @@ export default function HistoryPage() {
 
         <div className="section-heading">
           <div>
-            <div className="section-kicker">EXPLORE BY ERA</div>
-            <h2>A timeline of military history</h2>
-            <p>Use the timeline as a map. Each era connects to events, countries, technology and sources.</p>
+            <div className="section-kicker">A ROUGH TIMELINE</div>
+            <h2>Put the eras in order</h2>
+            <p>These broad periods are a way into the subject, not a complete history.</p>
           </div>
           <CalendarRange size={24} className="section-heading-icon" />
         </div>
@@ -88,7 +88,7 @@ export default function HistoryPage() {
 
         <div className="content-panel">
           <div className="section-kicker">STUDY A CONFLICT</div>
-          <h2>Every conflict profile should answer</h2>
+          <h2>Questions a conflict account should face</h2>
           <div className="question-grid">
             <div><BookOpen size={18} /><strong>What happened?</strong><p>Dates, participants, chronology and verified events.</p></div>
             <div><Landmark size={18} /><strong>Why did it happen?</strong><p>Historical background, political objectives and context.</p></div>

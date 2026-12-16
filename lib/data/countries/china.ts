@@ -9,7 +9,7 @@ export const china: Country = {
   currency: "Renminbi / Yuan (CNY)",
   languages: "Standard Chinese (Mandarin); recognised regional and minority languages",
   flag: "🇨🇳",
-  image: "/images/countries/china-hero.jpg",
+  image: "/images/countries/china-type-99a.jpg",
   neighbours: [
     "India",
     "Pakistan",
@@ -66,14 +66,11 @@ export const china: Country = {
   ],
   gallery: [
     {
-      src: "/images/countries/china-hero.jpg",
-      alt: "Beijing skyline and historic imperial architecture at golden hour",
-      caption: "Beijing skyline and historic imperial rooflines at dusk.",
-    },
-    {
-      src: "/images/countries/china-infra-tech.jpg",
-      alt: "Modern Chinese deep-water port, high-speed rail, and aerospace observatory",
-      caption: "Deep-water port cranes, high-speed rail bridge, and aerospace tracking dome.",
+      src: "/images/countries/china-type-99a.jpg",
+      alt: "Chinese Type 99A main battle tank",
+      caption: "A Type 99A main battle tank in service with the People's Liberation Army.",
+      credit: "Tyg728 (CC BY-SA 4.0)",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:ZTZ-99A_tank_front_20170902.jpg",
     },
   ],
   sections: [

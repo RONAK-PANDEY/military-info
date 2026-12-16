@@ -81,4 +81,7 @@ export const learningTopics = courseTracks.map((t) => ({
   time: t.time,
 }));
 
-export const siteUpdatedAt = "2026-12-12";
+export const siteUpdatedAt = [...countries, ...equipment, ...articles].reduce(
+  (latest, item) => (item.updatedAt > latest ? item.updatedAt : latest),
+  "1970-01-01"
+);

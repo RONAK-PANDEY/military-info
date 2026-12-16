@@ -220,18 +220,18 @@ export default async function EquipmentPage({
               </div>
             )}
             <Link href="/countries" className="sidebar-link">
-              Explore USA, China &amp; India <ArrowUpRight size={14} />
+              Compare the four country profiles <ArrowUpRight size={14} />
             </Link>
           </div>
 
           <div className="sidebar-card muted-sidebar">
             <strong>Broader context</strong>
             <p>
-              Compare how geography, industrial base, and doctrine shape equipment across the
-              United States, China, and India.
+              Compare how geography, industry and public defence policy shape equipment choices
+              across the four profiles.
             </p>
             <Link href="/learning">
-              Visit learning centre <ArrowUpRight size={14} />
+              Open a lesson path <ArrowUpRight size={14} />
             </Link>
           </div>
         </aside>

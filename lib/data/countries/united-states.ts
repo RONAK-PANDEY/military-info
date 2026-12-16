@@ -9,7 +9,7 @@ export const unitedStates: Country = {
   currency: "United States Dollar (USD)",
   languages: "English (de facto national language; no single federal official language)",
   flag: "🇺🇸",
-  image: "/images/countries/usa-hero.jpg",
+  image: "/images/countries/usa-gerald-r-ford.jpg",
   neighbours: ["Canada", "Mexico"],
   overview:
     "The United States is a federal constitutional republic spanning continental North America, Alaska, Hawaii, and overseas territories. It combines a highly diversified technology and services economy with global diplomatic alliances, extensive maritime and aerospace reach, and a large research and defence-industrial ecosystem.",
@@ -50,14 +50,12 @@ export const unitedStates: Country = {
   ],
   gallery: [
     {
-      src: "/images/countries/usa-hero.jpg",
-      alt: "United States Capitol and Washington, D.C. at twilight",
-      caption: "Washington, D.C. National Mall and the US Capitol at twilight.",
-    },
-    {
-      src: "/images/countries/usa-space-maritime.jpg",
-      alt: "US aerospace launch infrastructure and Pacific maritime logistics",
-      caption: "Pacific coastal space launch complex and naval carrier strike logistics.",
+      src: "/images/countries/usa-gerald-r-ford.jpg",
+      alt: "USS Gerald R. Ford underway at sea",
+      caption: "USS Gerald R. Ford underway on 8 April 2017.",
+      credit: "U.S. Navy photo by Mass Communication Specialist 2nd Class Ridge Leoni (Public domain)",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Bow_view_of_USS_Gerald_R._Ford_(CVN-78)_underway_on_8_April_2017.JPG",
     },
   ],
   sections: [

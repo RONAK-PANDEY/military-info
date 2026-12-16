@@ -18,11 +18,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const country = countries.find((entry) => entry.slug === slug);
   if (!country) return { title: "Country profile not found" };
+  const imageAlt =
+    country.gallery?.find((image) => image.src === country.image)?.alt ??
+    `${country.name} country profile image`;
   return {
     title: `${country.name} | Country Profile`,
     description: country.overview,
     alternates: { canonical: `/country/${country.slug}` },
-    openGraph: { title: `${country.name} | Global Defence Atlas`, description: country.overview, type: "article", images: [{ url: country.image, alt: `${country.name} landscape` }] },
+    openGraph: { title: `${country.name} | Global Defence Atlas`, description: country.overview, type: "article", images: [{ url: country.image, alt: imageAlt }] },
   };
 }
 
@@ -38,23 +41,26 @@ export default async function CountryPage({
   const { slug } = await params;
   const country = countries.find((c) => c.slug === slug);
   if (!country) notFound();
+  const imageAlt =
+    country.gallery?.find((image) => image.src === country.image)?.alt ??
+    `${country.name} country profile image`;
 
   return (
     <>
       <div className="detail-topline">
         <Link href="/countries">
-          <ArrowLeft size={15} /> All countries
+          <ArrowLeft size={15} /> All country profiles
         </Link>
-        <span>Know your country / {country.region}</span>
+        <span>Country profile / {country.region}</span>
       </div>
 
       <section className="country-profile-hero">
-        <Image src={country.image} alt={`${country.name} landscape`} fill sizes="100vw" priority style={{objectFit:"cover"}} />
+        <Image src={country.image} alt={imageAlt} fill sizes="100vw" priority style={{objectFit:"cover"}} />
         <div className="country-profile-overlay" />
         <div className="country-profile-copy">
           <div className="country-flag-large">{country.flag}</div>
           <div className="section-kicker light-kicker">
-            DEEP COUNTRY PROFILE · {country.region.toUpperCase()}
+            COUNTRY PROFILE · {country.region.toUpperCase()}
           </div>
           <h1>{country.name}</h1>
           <p>{country.overview}</p>
@@ -166,12 +172,19 @@ export default async function CountryPage({
                   {String(country.sections.length + 2).padStart(2, "0")}
                 </div>
                 <div className="country-section-main">
-                  <h2>Visual context &amp; infrastructure</h2>
+                  <h2>Equipment pictured</h2>
                   <div className="country-gallery-grid">
                     {country.gallery.map((item) => (
                       <figure className="country-gallery-card" key={item.src}>
                         <Image src={item.src} alt={item.alt} fill sizes="(max-width: 700px) 100vw, 33vw" style={{objectFit:"cover"}} />
-                        <figcaption>{item.caption}</figcaption>
+                        <figcaption>
+                          <span>{item.caption}</span>
+                          {item.credit && item.sourceUrl && (
+                            <a href={item.sourceUrl} target="_blank" rel="noreferrer">
+                              Photo credit: {item.credit}
+                            </a>
+                          )}
+                        </figcaption>
                       </figure>
                     ))}
                   </div>
@@ -214,7 +227,7 @@ export default async function CountryPage({
                 <strong>
                   {country.serviceBranches
                     ? `${country.serviceBranches.length} documented service branches`
-                    : "Explore armed forces and public defence policy"}
+                    : "Read about armed forces and public defence policy"}
                 </strong>
               </div>
             </div>

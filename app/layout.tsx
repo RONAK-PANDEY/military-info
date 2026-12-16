@@ -5,15 +5,15 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
-  title: "Global Defence Atlas | Military Knowledge & Geopolitics",
-  description: "A visual educational atlas of military technology, countries, geopolitics, history, future security and strategic decision-making.",
+  title: "Global Defence Atlas | Public-source defence reference",
+  description: "Read sourced equipment profiles, four country briefings, military history and geopolitics. Dates, estimates and uncertainty stay visible.",
   applicationName: "Global Defence Atlas",
-  keywords: ["military encyclopedia", "geopolitics", "defence technology", "military history", "country profiles", "AI warfare education"],
+  keywords: ["military equipment reference", "public-source defence research", "geopolitics", "military history", "country profiles"],
   icons: { icon: "/icon.svg" },
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Global Defence Atlas | Military Knowledge & Geopolitics",
-    description: "Explore military technology, country profiles, operations, geopolitics, and autonomous systems.",
+    title: "Global Defence Atlas | Public-source defence reference",
+    description: "Sourced equipment profiles, four country briefings, military history and geopolitics, with dates and estimates clearly marked.",
     type: "website",
     siteName: "Global Defence Atlas",
     url: "/",
@@ -21,8 +21,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Global Defence Atlas | Military Knowledge & Geopolitics",
-    description: "Explore military technology, country profiles, operations, geopolitics, and autonomous systems.",
+    title: "Global Defence Atlas | Public-source defence reference",
+    description: "Sourced equipment profiles, four country briefings, military history and geopolitics, with dates and estimates clearly marked.",
   },
 };
 
@@ -30,7 +30,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#12243a" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f4ed" },
   ],
 };
 

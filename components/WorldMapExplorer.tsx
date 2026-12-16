@@ -39,12 +39,19 @@ const FOCUS_META: Record<
     capitalCoords: [77.209, 28.6139],
     viewBox: "595 165 180 135",
   },
+  russia: {
+    id: "643",
+    label: "Russian Federation",
+    capitalCoords: [37.6173, 55.7558],
+    viewBox: "420 20 540 260",
+  },
 };
 
 const FEATURED_BY_ID: Record<string, string> = {
   "840": "united-states",
   "156": "china",
   "356": "india",
+  "643": "russia",
 };
 
 export default function WorldMapExplorer() {
@@ -81,7 +88,7 @@ export default function WorldMapExplorer() {
 
     const grat = pathGen(geoGraticule10()) || "";
 
-    const pins = (["united-states", "china", "india"] as const)
+    const pins = (["united-states", "china", "india", "russia"] as const)
       .map((slug) => {
         const meta = FOCUS_META[slug];
         const coords = projection(meta.capitalCoords);
@@ -93,7 +100,7 @@ export default function WorldMapExplorer() {
           y: coords[1],
         };
       })
-      .filter((p): p is { slug: "united-states" | "china" | "india"; label: string; x: number; y: number } => Boolean(p));
+      .filter((p): p is { slug: "united-states" | "china" | "india" | "russia"; label: string; x: number; y: number } => Boolean(p));
 
     return { countryPaths: paths, graticulePath: grat, capitalPins: pins };
   }, []);
@@ -110,12 +117,11 @@ export default function WorldMapExplorer() {
       <div className="world-map-top">
         <div>
           <div className="section-kicker">
-            <MapPinned size={14} /> EXACT GEOGRAPHIC ATLAS · NATURAL EARTH PROJECTION
+            <MapPinned size={14} /> NATURAL EARTH MAP
           </div>
-          <h2>Explore USA, China &amp; India on the world map</h2>
+          <h2>Four country profiles, on the map</h2>
           <p>
-            Interactive Natural Earth boundary map. Click any highlighted nation or use the focus
-            controls below to inspect its geographic position and open its full profile.
+            Select one of the highlighted countries to see its location and open the full profile.
           </p>
         </div>
         <div className="map-current">
@@ -136,7 +142,7 @@ export default function WorldMapExplorer() {
           >
             <Compass size={13} /> World View
           </button>
-          {(["united-states", "china", "india"] as const).map((slug) => {
+          {(["united-states", "china", "india", "russia"] as const).map((slug) => {
             const c = countries.find((item) => item.slug === slug);
             if (!c) return null;
             return (
@@ -152,7 +158,7 @@ export default function WorldMapExplorer() {
           })}
         </div>
         <div className="map-hover-pill">
-          {hoveredName ? `Region: ${hoveredName}` : "Hover any country · Click USA, China, or India"}
+          {hoveredName ? `Region: ${hoveredName}` : "Select a highlighted country"}
         </div>
       </div>
 
@@ -160,7 +166,7 @@ export default function WorldMapExplorer() {
         <svg
           viewBox={currentViewBox}
           role="img"
-          aria-label="Exact Natural Earth world map highlighting the United States, China, and India"
+          aria-label="Natural Earth map highlighting the United States, China, India and Russia"
           style={{ transition: "all 0.35s ease" }}
         >
           <rect width="960" height="480" fill="#eef4f7" />

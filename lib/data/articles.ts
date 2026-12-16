@@ -288,7 +288,7 @@ export const articles: Article[] = [
     tag: "FUTURE WARFARE · AI",
     readTime: "7 min read",
     image: "/images/equipment/ai-decision-support.png",
-    imageAlt: "AI and robotics concept",
+    imageAlt: "Diagram showing artificial intelligence, machine learning, neural networks and generative models as nested terms",
     summary: "AI accelerates satellite imagery triage, predictive maintenance, and sensor fusion, while raising critical questions about automation bias and international humanitarian law.",
     sections: [{ heading: "Where AI helps—and where it fails", body: "Models excel at pattern recognition in large datasets but struggle with rare edge cases, adversarial spoofing, and ambiguous political context." }],
     keyTakeaways: ["Human-in-the-loop oversight prevents runaway escalation", "Auditability and data quality are foundational"],

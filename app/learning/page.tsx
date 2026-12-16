@@ -1,69 +1,78 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowUpRight, BookOpen, BrainCircuit, GraduationCap, MessageCircle, Search } from "lucide-react";
+import { ArrowUpRight, BookOpen, BrainCircuit, GraduationCap, Search } from "lucide-react";
 import { courseTracks, learningTopics } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Learning Centre | Clear Strategic Explanations",
-  description: "Study military technology, geopolitics, strategy and AI with short lessons and knowledge checks.",
+  title: "Lessons | Military Technology and Geopolitics",
+  description:
+    "Short lessons on military technology, geopolitics and strategy, with questions to check what you understood.",
   alternates: { canonical: "/learning" },
 };
 
 export default function LearningPage() {
-  const lessonCount = courseTracks.reduce((total, track) => total + track.lessons.length, 0);
+  const lessonCount = courseTracks.reduce(
+    (total, track) => total + track.lessons.length,
+    0
+  );
 
   return (
     <>
       <section className="learning-hero page-hero">
-        <div className="section-kicker light-kicker">LEARNING CENTRE</div>
+        <div className="section-kicker light-kicker">LESSONS</div>
         <h1>
-          Complex topics.
+          Start with the basics.
           <br />
-          <em>Clear explanations.</em>
+          <em>Keep asking questions.</em>
         </h1>
         <p>
-          Start with a simple explanation, explore the visual, then test your understanding across
-          {lessonCount} structured lessons.
+          Work through {lessonCount} short lessons on military technology,
+          geopolitics and strategy. Each one ends with a question to check what
+          stuck.
         </p>
         <a href="#courses" className="light-button">
-          Browse learning paths <ArrowUpRight size={16} />
+          Choose a lesson path <ArrowUpRight size={16} />
         </a>
       </section>
 
       <section className="section-block page-content-block">
         <div className="section-heading">
           <div>
-            <div className="section-kicker">LEARNING PATHS</div>
-            <h2>Choose your level</h2>
-            <p>Short, structured learning paths with interactive knowledge checks.</p>
+            <div className="section-kicker">LESSON PATHS</div>
+            <h2>Pick a subject</h2>
+            <p>Take one path at a time. Come back when you need a refresher.</p>
           </div>
-          <GraduationCap size={26} className="section-heading-icon" />
+          <GraduationCap size={26} className="section-heading-icon" aria-hidden="true" />
         </div>
 
         <div className="learning-path-grid" id="courses">
-          {learningTopics.map((t, i) => (
-            <Link href={`/learning/${t.slug}`} className="learning-path" key={t.slug}>
+          {learningTopics.map((topic, index) => (
+            <Link
+              href={`/learning/${topic.slug}`}
+              className="learning-path"
+              key={topic.slug}
+            >
               <div className="learning-path-top">
-                <span>PATH 0{i + 1}</span>
-                <span>{t.level}</span>
+                <span>PATH {String(index + 1).padStart(2, "0")}</span>
+                <span>{topic.level}</span>
               </div>
-              <div className="learning-path-icon">
-                {i === 0 ? (
+              <div className="learning-path-icon" aria-hidden="true">
+                {index === 0 ? (
                   <BrainCircuit />
-                ) : i === 1 ? (
+                ) : index === 1 ? (
                   <Search />
-                ) : i === 2 ? (
+                ) : index === 2 ? (
                   <BookOpen />
                 ) : (
                   <GraduationCap />
                 )}
               </div>
-              <h3>{t.title}</h3>
-              <p>{t.desc}</p>
+              <h3>{topic.title}</h3>
+              <p>{topic.desc}</p>
               <div className="learning-path-bottom">
-                <span>{t.time}</span>
+                <span>{topic.time}</span>
                 <span>
-                  Start lessons <ArrowUpRight size={13} style={{ verticalAlign: "middle" }} />
+                  Open this path <ArrowUpRight size={13} aria-hidden="true" />
                 </span>
               </div>
             </Link>
@@ -71,39 +80,33 @@ export default function LearningPage() {
         </div>
 
         <div className="content-panel">
-          <div className="section-kicker">LEARN WITH ATLAS AI</div>
-          <h2>Ask a question in your own words</h2>
+          <div className="section-kicker">WHEN A NUMBER MATTERS</div>
+          <h2>Go back to the source.</h2>
           <p>
-            Use the Atlas AI button at the bottom-right of the screen to ask for definitions,
-            comparisons, simple explanations and related learning resources. Gemini API access
-            requires your own key in the server environment file.
+            Lessons are a starting point. For a claim you plan to use, open the
+            relevant country, equipment or article page and check its date,
+            source and uncertainty notes.
           </p>
-          <div className="learning-ai-note">
-            <div className="learning-ai-icon">
-              <MessageCircle size={21} />
-            </div>
-            <div>
-              <strong>Atlas AI is an assistant, not a source of truth.</strong>
-              <span>Verify important facts against the source links shown on each profile.</span>
-            </div>
-          </div>
+          <Link href="/countries" className="text-link">
+            Read the country profiles <ArrowUpRight size={15} />
+          </Link>
         </div>
 
         <div className="content-panel">
-          <div className="section-kicker">GLOSSARY STARTER</div>
-          <h2>Terms worth knowing</h2>
+          <div className="section-kicker">A FEW USEFUL TERMS</div>
+          <h2>Words you will see in the lessons</h2>
           <div className="glossary-grid">
             {[
               ["Geopolitics", "How geography, power, interests and international relations influence one another."],
-              ["Deterrence", "A strategy intended to discourage an action by shaping an opponent's expectations of consequences."],
+              ["Deterrence", "An effort to discourage an action by shaping expectations about its consequences."],
               ["Autonomy", "A system's ability to perform selected functions without continuous direct human input."],
               ["Interoperability", "The ability of different organisations or systems to work together."],
               ["Escalation", "An increase in the intensity, scope or seriousness of a dispute or crisis."],
               ["Resilience", "The ability to prepare for, absorb, adapt to and recover from disruption."],
-            ].map((t) => (
-              <div key={t[0]}>
-                <strong>{t[0]}</strong>
-                <p>{t[1]}</p>
+            ].map(([term, definition]) => (
+              <div key={term}>
+                <strong>{term}</strong>
+                <p>{definition}</p>
               </div>
             ))}
           </div>

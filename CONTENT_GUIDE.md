@@ -29,4 +29,6 @@ Use images that are public domain, licensed for the intended use, or directly au
 
 ## Updates and sourcing
 
-Update each profile's `updatedAt` value whenever its content is materially revised. Keep primary sources close to the claims they support. Record the year for budgets, inventories, personnel and other time-sensitive statistics. The footer build date is generated when the website is built; it is not a substitute for the individual profile review date.
+Update each profile's `updatedAt` value whenever its content is materially revised. Keep primary sources close to the claims they support. Record the year for budgets, inventories, personnel and other time-sensitive statistics. The footer date reflects the newest country, article or equipment record review date; it is not a build or deployment date.
+
+The homepage **What's New** feed is generated from country, article and equipment records. A new or materially revised record appears automatically when its `updatedAt` date is current. Keep its local image, descriptive `imageAlt`, summary/overview and image credit or caption accurate; do not edit a separate feed list or hard-code a “last updated” timestamp. Learning lessons and simulations are not included because they do not currently track review dates.

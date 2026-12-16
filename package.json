@@ -13,7 +13,6 @@
     "check": "npm run typecheck && npm run validate:data && npm run build"
   },
   "dependencies": {
-    "@google/genai": "latest",
     "d3-geo": "^3.1.2",
     "lucide-react": "latest",
     "next": "latest",

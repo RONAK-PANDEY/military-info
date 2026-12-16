@@ -57,7 +57,7 @@ export default function CountryExplorer() {
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter United States, China, or India..."
+            placeholder="Search India, the United States, China or Russia..."
           />
         </div>
         <span className="result-caption">{visible.length} deep country profiles</span>

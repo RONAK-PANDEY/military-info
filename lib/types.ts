@@ -63,6 +63,8 @@ export type CountryGalleryItem = {
   src: string;
   alt: string;
   caption: string;
+  credit?: string;
+  sourceUrl?: string;
 };
 
 export type Country = {
@@ -100,6 +102,7 @@ export type Scenario = {
   difficulty: string;
   summary: string;
   image: string;
+  imageAlt?: string;
   briefing: string;
   indicators: string[];
   choices: ScenarioOption[][];

@@ -1,72 +1,304 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Bot, Globe2, Search, ShieldCheck, Sparkles, Swords, Waves, Zap } from "lucide-react";
-import { articles, categories, countries, courseTracks, equipment, scenarios } from "@/lib/data";
-import { CountryCard, EquipmentCard, ScenarioCard } from "@/components/Cards";
+import { ArrowRight, ArrowUpRight, Cpu, Search } from "lucide-react";
+import {
+  articles,
+  categories,
+  countries,
+  courseTracks,
+  equipment,
+  scenarios,
+} from "@/lib/data";
+import { EquipmentCard } from "@/components/Cards";
 import { WhatsNewSection } from "@/components/WhatsNewSection";
+import { CONTACT_EMAIL } from "@/lib/site-config";
 
 export default function HomePage() {
-  const lessonCount = courseTracks.reduce((total, track) => total + track.lessons.length, 0);
+  const lessonCount = courseTracks.reduce(
+    (total, track) => total + track.lessons.length,
+    0
+  );
+  const featuredAircraft = equipment.find((item) => item.slug === "mq-9-reaper");
+  const featuredCarrier = equipment.find((item) => item.slug === "gerald-r-ford-carrier");
+  const featuredCarrierImage = "/images/countries/usa-gerald-r-ford.jpg";
+  const featuredScenario = scenarios[0];
 
-  return <>
-    <section className="hero-shell">
-      <div className="hero-backdrop"/>
-      <div className="hero-content">
-        <div className="hero-eyebrow"><span className="live-dot"/> AN INTERACTIVE KNOWLEDGE PLATFORM <span className="eyebrow-line"/></div>
-        <h1>Make sense of<br/><em>a changing world.</em></h1>
-        <p>Read about military technology, countries, history and global affairs in one place, with the context and source limits kept visible.</p>
-        <form action="/explore" className="hero-search"><Search size={19} aria-hidden="true"/><label className="sr-only" htmlFor="atlas-search">Search the Global Defence Atlas</label><input id="atlas-search" name="q" placeholder="Try aircraft carrier or India"/><button type="submit">Search the atlas <ArrowRight size={16} aria-hidden="true"/></button></form>
-        <div className="hero-quicklinks"><span>Popular:</span><Link href="/countries">Know your country</Link><Link href="/simulation">Crisis simulations</Link><Link href="/future-warfare">AI & robotics</Link></div>
-      </div>
-      <div className="hero-stamp"><Globe2 size={17}/><span>GLOBAL<br/>PERSPECTIVE</span></div>
-      <div className="hero-bottom"><span>01 / KNOWLEDGE</span><span>02 / CONTEXT</span><span>03 / CONSEQUENCES</span></div>
-    </section>
+  return (
+    <>
+      <section className="hero-shell editorial-hero">
+        <div className="hero-backdrop" aria-hidden="true">
+          {featuredCarrier && (
+            <Image
+              src={featuredCarrierImage}
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="hero-backdrop-image"
+            />
+          )}
+        </div>
+        <div className="hero-content">
+          <div className="hero-eyebrow">A PUBLIC-SOURCE DEFENCE REFERENCE</div>
+          <h1>
+            Military subjects,
+            <br />
+            <em>with the sources attached.</em>
+          </h1>
+          <p>
+            Look up equipment, read four country profiles, or follow a subject
+            through history. Dates and source links stay close to the claims.
+          </p>
+          <form action="/explore" className="hero-search">
+            <Search size={19} aria-hidden="true" />
+            <label className="sr-only" htmlFor="atlas-search">
+              Search equipment, countries, and topics
+            </label>
+            <input
+              id="atlas-search"
+              name="q"
+              placeholder="Try “aircraft carrier” or “India”"
+            />
+            <button type="submit">
+              Search the library <ArrowRight size={16} aria-hidden="true" />
+            </button>
+          </form>
+          <nav className="hero-quicklinks" aria-label="Useful starting points">
+            <span>Start with</span>
+            <Link href="/countries">country profiles</Link>
+            <Link href="/geopolitics">geopolitics</Link>
+            <Link href="/history">military history</Link>
+          </nav>
+        </div>
+        {featuredCarrier?.imageSourceUrl && (
+          <p className="hero-image-credit">
+            Photo: {featuredCarrier.imageCredit}.{" "}
+            <a href={featuredCarrier.imageSourceUrl} target="_blank" rel="noreferrer">
+              View source
+            </a>
+          </p>
+        )}
+      </section>
 
-    <section className="section-block intro-block">
-      <div className="intro-lead"><div className="section-kicker">THE KNOWLEDGE ATLAS</div><h2>Follow a subject.<br/><span>See the wider context.</span></h2></div>
-      <div className="intro-copy"><p>Start with a platform, country or idea. Move through its history, capabilities, institutions and wider geopolitical setting without losing the thread.</p><Link href="/explore" className="text-link">Browse the reference library <ArrowUpRight size={16}/></Link></div>
-    </section>
+      <section className="section-block intro-block">
+        <div className="intro-lead">
+          <div className="section-kicker">WHY THIS ATLAS EXISTS</div>
+          <h2>
+            A name is a start.
+            <br />
+            <span>Context is the useful part.</span>
+          </h2>
+        </div>
+        <div className="intro-copy">
+          <p>
+            A platform, a budget figure, a border or a treaty can mean very
+            different things on its own. These pages put the basic facts beside
+            the history, geography and sources that help explain them.
+          </p>
+          <Link href="/explore" className="text-link">
+            Search the reference library <ArrowUpRight size={16} />
+          </Link>
+        </div>
+      </section>
 
-    <section className="atlas-stat-grid section-block" aria-label="Atlas overview">
-      <div className="atlas-stat"><strong>{equipment.length}+</strong><span>Verified equipment profiles</span></div>
-      <div className="atlas-stat"><strong>{countries.length}</strong><span>Deep country profiles</span></div>
-      <div className="atlas-stat"><strong>{articles.length}</strong><span>Geopolitical &amp; historical briefs</span></div>
-      <div className="atlas-stat"><strong>{lessonCount}</strong><span>Interactive learning lessons</span></div>
-    </section>
+      <section className="atlas-stat-grid section-block" aria-label="Atlas contents">
+        <div className="atlas-stat">
+          <strong>{equipment.length}</strong>
+          <span>Equipment profiles</span>
+        </div>
+        <div className="atlas-stat">
+          <strong>{countries.length}</strong>
+          <span>Country profiles</span>
+        </div>
+        <div className="atlas-stat">
+          <strong>{articles.length}</strong>
+          <span>Written explainers</span>
+        </div>
+        <div className="atlas-stat">
+          <strong>{lessonCount}</strong>
+          <span>Short lessons</span>
+        </div>
+      </section>
 
-    <WhatsNewSection />
+      <WhatsNewSection />
 
-    <section className="section-block">
-      <div className="section-heading"><div><div className="section-kicker">EXPLORE THE ATLAS</div><h2>Browse by domain</h2><p>Start with a subject. Follow the connections wherever they lead.</p></div><Link href="/explore" className="secondary-link">All categories <ArrowRight size={15}/></Link></div>
-      <div className="domain-grid">{categories.map((c,i)=><Link href={c.href} key={c.title} className={`domain-card domain-${i}`}><Image src={c.image} alt="" fill sizes="(max-width: 700px) 50vw, 33vw" style={{objectFit:"cover"}}/><div className="domain-overlay"/><div className="domain-content"><span>{c.count}</span><h3>{c.title}</h3><p>{c.desc}</p><b><ArrowUpRight size={18}/></b></div></Link>)}</div>
-    </section>
+      <section className="section-block">
+        <div className="section-heading">
+          <div>
+            <div className="section-kicker">THE REFERENCE LIBRARY</div>
+            <h2>Pick a subject</h2>
+            <p>Start broad, then open a record for its sources and details.</p>
+          </div>
+          <Link href="/explore" className="secondary-link">
+            Search all records <ArrowRight size={15} />
+          </Link>
+        </div>
+        <div className="domain-grid">
+          {categories.map((category, index) => (
+            <Link
+              href={category.href}
+              key={category.title}
+              className={`domain-card domain-${index}`}
+            >
+              <Image
+                src={category.image}
+                alt=""
+                fill
+                sizes="(max-width: 700px) 50vw, 33vw"
+                style={{ objectFit: "cover" }}
+              />
+              <div className="domain-overlay" />
+              <div className="domain-content">
+                <span>{category.count}</span>
+                <h3>{category.title}</h3>
+                <p>{category.desc}</p>
+                <b aria-hidden="true">
+                  <ArrowUpRight size={18} />
+                </b>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
 
-    <section className="country-feature section-block">
-      <div className="country-feature-bg"/>
-      <div className="country-feature-content"><div className="section-kicker light-kicker">COUNTRIES, IN CONTEXT</div><div className="country-feature-title"><h2>Know the place.<br/><em>Understand the choices.</em></h2><span className="country-feature-icon"><Globe2 size={34}/></span></div><p>Look at geography, institutions, society, industry and the armed forces together-then use the source links to check reporting dates and original figures.</p><Link href="/countries" className="light-button">Browse country profiles <ArrowRight size={16}/></Link><div className="country-tags"><span>GEOGRAPHY</span><span>HISTORY</span><span>ECONOMY</span><span>DEFENCE</span><span>DIPLOMACY</span></div></div>
-      <div className="country-feature-side"><div className="mini-world"><div className="mini-world-grid"/><div className="mini-world-dot dot-one"/><div className="mini-world-dot dot-two"/><div className="mini-world-dot dot-three"/><div className="mini-world-label">COUNTRY<br/>EXPLORER</div></div><div className="country-feature-caption"><strong>{countries.length} country profiles</strong><span>Four deep public-reference profiles</span></div></div>
-    </section>
+      <section className="country-feature section-block">
+        <div className="country-feature-bg" aria-hidden="true" />
+        <div className="country-feature-content">
+          <div className="section-kicker light-kicker">FOUR COUNTRY PROFILES</div>
+          <div className="country-feature-title">
+            <h2>
+              More than an
+              <br />
+              <em>equipment count.</em>
+            </h2>
+          </div>
+          <p>
+            Read about geography, public institutions, the economy and defence
+            policy together. Inventory figures are estimates, dated and linked
+            to their sources.
+          </p>
+          <Link href="/countries" className="light-button">
+            Compare the country profiles <ArrowRight size={16} />
+          </Link>
+        </div>
+        <nav className="country-profile-list" aria-label="Country profiles">
+          {countries.map((country) => (
+            <Link href={`/country/${country.slug}`} key={country.slug}>
+              <span aria-hidden="true">{country.flag}</span>
+              <span>{country.name}</span>
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          ))}
+        </nav>
+      </section>
 
-    <section className="section-block">
-      <div className="section-heading"><div><div className="section-kicker">FEATURED REFERENCE ENTRIES</div><h2>Explore the equipment</h2><p>Quick facts, photographs, development history and specifications.</p></div><Link href="/explore" className="secondary-link">View library <ArrowRight size={15}/></Link></div>
-      <div className="card-grid">{equipment.slice(0,4).map((item)=><EquipmentCard item={item} key={item.slug}/>)}</div>
-    </section>
+      <section className="section-block">
+        <div className="section-heading">
+          <div>
+            <div className="section-kicker">EQUIPMENT RECORDS</div>
+            <h2>Read the platform file</h2>
+            <p>Images, service history, broad role and publicly available figures.</p>
+          </div>
+          <Link href="/explore" className="secondary-link">
+            Find a platform <ArrowRight size={15} />
+          </Link>
+        </div>
+        <div className="card-grid">
+          {equipment.slice(0, 3).map((item) => (
+            <EquipmentCard item={item} key={item.slug} />
+          ))}
+        </div>
+      </section>
 
-    <section className="section-block split-feature">
-      <div className="future-visual"><Image src="/images/equipment/ai-decision-support.png" alt="Robotics and artificial intelligence technology" fill sizes="(max-width: 700px) 100vw, 50vw" style={{objectFit:"cover"}}/><div className="future-visual-chip"><Bot size={17}/> FUTURE SECURITY</div><div className="future-visual-caption">AI · AUTONOMY · ROBOTICS · SPACE</div></div>
-      <div className="split-feature-copy"><div className="section-kicker">WHAT COMES NEXT</div><h2>Warfare is changing.<br/><em>Understand why.</em></h2><p>Explore artificial intelligence, autonomous systems, drones, cyber defence, space security and the ethical questions surrounding emerging technology.</p><ul className="check-list"><li><ShieldCheck size={16}/> Human oversight and accountability</li><li><ShieldCheck size={16}/> Autonomous systems and robotics</li><li><ShieldCheck size={16}/> Cyber, space and information security</li></ul><Link href="/future-warfare" className="primary-button">Explore future warfare <ArrowRight size={16}/></Link></div>
-    </section>
+      <section className="section-block split-feature">
+        {featuredAircraft && (
+          <figure className="future-visual editorial-figure">
+            <Image
+              src={featuredAircraft.image}
+              alt={featuredAircraft.imageAlt}
+              fill
+              sizes="(max-width: 700px) 100vw, 50vw"
+              style={{ objectFit: "cover" }}
+            />
+            <figcaption>{featuredAircraft.name} · equipment profile</figcaption>
+          </figure>
+        )}
+        <div className="split-feature-copy">
+          <div className="section-kicker">FUTURE TECHNOLOGY</div>
+          <h2>New systems. Old questions of control.</h2>
+          <p>
+            Read about autonomy, drones, cyber security and space systems without
+            treating a prototype as a fielded capability or a prediction as a
+            fact.
+          </p>
+          <p className="editorial-pull">
+            Who checks the system&apos;s output? Who is responsible when it is
+            wrong?
+          </p>
+          <Link href="/future-warfare" className="primary-button">
+            Read the technology briefings <ArrowRight size={16} />
+          </Link>
+        </div>
+      </section>
 
-    <section className="simulation-feature section-block">
-      <div className="simulation-feature-head"><div><div className="section-kicker light-kicker">TEST YOUR REASONING</div><h2>Ask what could happen.<br/><em>Check what changed.</em></h2><p>Work through fictional crises where incomplete information, public pressure and international coordination shape each decision. No choice is presented as a real-world forecast.</p><Link href="/simulation" className="light-button">Open the scenarios <ArrowRight size={16}/></Link></div><div className="sim-orbit"><div className="orbit-ring ring-a"/><div className="orbit-ring ring-b"/><div className="orbit-center"><Globe2 size={48}/><span>GLOBAL<br/>SYSTEMS</span></div><span className="orbit-node node-a"><Swords size={17}/></span><span className="orbit-node node-b"><Zap size={17}/></span><span className="orbit-node node-c"><Waves size={17}/></span></div></div>
-      <div className="simulation-mini-grid">{scenarios.slice(0,3).map((s)=><Link href={`/simulation/${s.slug}`} key={s.slug}><span>{s.category}</span><strong>{s.title}</strong><ArrowUpRight size={16}/></Link>)}</div>
-    </section>
+      <section className="simulation-feature section-block">
+        <div className="simulation-feature-head">
+          <div>
+            <div className="section-kicker light-kicker">FICTIONAL SCENARIOS</div>
+            <h2>A simulation is not a forecast.</h2>
+            <p>
+              These short exercises ask you to make decisions with incomplete
+              information. They are teaching tools, not operational advice or
+              predictions about real crises.
+            </p>
+            <Link href="/simulation" className="light-button">
+              Choose a scenario <ArrowRight size={16} />
+            </Link>
+          </div>
+          <div className="simulation-note">
+            <Cpu size={22} aria-hidden="true" />
+            <span>{scenarios.length} fictional scenarios</span>
+            <strong>Built around uncertainty, communication and civilian risk.</strong>
+          </div>
+        </div>
+        {featuredScenario && (
+          <Link
+            href={`/simulation/${featuredScenario.slug}`}
+            className="simulation-featured-link"
+          >
+            <span>Start here · {featuredScenario.category}</span>
+            <strong>{featuredScenario.title}</strong>
+            <span>{featuredScenario.summary}</span>
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
+        )}
+      </section>
 
-    <section className="section-block">
-      <div className="section-heading"><div><div className="section-kicker">KNOW THE WORLD</div><h2>Country profiles</h2><p>Understand the nations, institutions and relationships shaping global affairs.</p></div><Link href="/countries" className="secondary-link">All countries <ArrowRight size={15}/></Link></div>
-      <div className="card-grid">{countries.slice(0,3).map((country)=><CountryCard key={country.slug} country={country}/>)}</div>
-    </section>
-
-    <section className="atlas-cta section-block"><div className="cta-icon"><Sparkles size={24}/></div><div><div className="section-kicker">YOUR LEARNING COMPANION</div><h2>Curious about something?</h2><p>Ask Atlas AI to explain a country, technology, historical event or geopolitical concept in simple language.</p></div><div className="cta-actions"><Link href="/learning" className="primary-button">Visit learning centre <ArrowRight size={16}/></Link><span>Gemini-powered assistant  · add your API key to enable chat</span></div></section>
-  </>;
+      <section className="scope-contact section-block">
+        <div className="scope-note">
+          <div className="section-kicker">A NOTE ON SCOPE</div>
+          <h2>Useful context, not a live operational picture.</h2>
+          <p>
+            This is a public-source reference. Inventory numbers can differ
+            between sources, and the atlas does not track current deployments,
+            readiness or targeting.
+          </p>
+        </div>
+        <div className="contact-note">
+          <div className="section-kicker">SPOTTED AN ERROR?</div>
+          <h2>Send the source, too.</h2>
+          <p>
+            Corrections are easier to check when you include the page and the
+            evidence behind the change.
+          </p>
+          <a
+            href={`mailto:${CONTACT_EMAIL}?subject=Global%20Defence%20Atlas%20correction`}
+            className="primary-button"
+          >
+            Email a correction <ArrowRight size={16} />
+          </a>
+        </div>
+      </section>
+    </>
+  );
 }

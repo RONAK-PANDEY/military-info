@@ -47,7 +47,7 @@ export const scenarios: Scenario[] = [
         { label: "Request a joint technical review through a trusted intermediary", impacts: { "Information confidence": 16, "Crisis stability": 18, "Human oversight": 16, "Escalation risk": -16 }, explanation: "Independent technical review adds a further check during a high-consequence uncertainty." },
       ],
     ],
-    debrief: "The core lesson is that nuclear risk reduction depends on reliable information, robust human oversight, communication channels, restraint and safeguards. No simulation can predict the behaviour of real states or model actual command systems.",
+    debrief: "The core lesson is that nuclear risk reduction depends on reliable information, meaningful human oversight, communication, restraint and safeguards. No simulation can predict the behaviour of real states or model actual command systems.",
   },
   {
     slug: "autonomous-systems",
@@ -57,6 +57,7 @@ export const scenarios: Scenario[] = [
     difficulty: "Intermediate",
     summary: "A fictional autonomous monitoring system produces a misleading alert. Decide how humans should supervise it.",
     image: "/images/equipment/ai-decision-support.png",
+    imageAlt: "Diagram showing artificial intelligence, machine learning, neural networks and generative models as nested terms",
     briefing: "A fictional public-safety and monitoring network uses AI to flag unusual activity. During a tense international incident, the system generates a high-priority alert. The model's confidence score is high, but the underlying data is incomplete. You are the independent oversight lead. You must balance response speed, accountability and human review.",
     indicators: ["System reliability", "Human oversight", "Public trust", "Risk of false alarm"],
     choices: [
@@ -200,7 +201,7 @@ export const scenarios: Scenario[] = [
         { label: "Amplify the viral clip with a speculative commentary", impacts: { "Media accuracy": -22, "Public trust": -20, "Diplomatic calm": -22, "Response speed": 8 }, explanation: "Repeating unverified synthetic media increases panic even when framed as a question." },
       ],
       [
-        { label: "Publish timestamped original imagery and provenance evidence", impacts: { "Media accuracy": 20, "Public trust": 22, "Diplomatic calm": 16, "Response speed": 14 }, explanation: "Showing verifiable provenance empowers journalists and citizens to reject fabrications." },
+        { label: "Publish timestamped original imagery and provenance evidence", impacts: { "Media accuracy": 20, "Public trust": 22, "Diplomatic calm": 16, "Response speed": 14 }, explanation: "Showing verifiable provenance helps journalists and citizens reject fabrications." },
         { label: "Issue a brief denial with no supporting evidence", impacts: { "Media accuracy": 4, "Public trust": -10, "Diplomatic calm": 2, "Response speed": 12 }, explanation: "Bare denials without evidence rarely persuade sceptical audiences." },
       ],
     ],

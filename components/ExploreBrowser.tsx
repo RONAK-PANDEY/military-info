@@ -176,7 +176,7 @@ export default function ExploreBrowser({
               setQuery(e.target.value);
               setVisibleCount(PAGE_SIZE);
             }}
-            placeholder="Search 100+ equipment, systems, countries or technology..."
+            placeholder="Search by platform, country, type or manufacturer..."
           />
           <kbd>/</kbd>
         </div>

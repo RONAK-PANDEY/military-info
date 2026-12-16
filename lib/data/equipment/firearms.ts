@@ -1,6 +1,6 @@
 import type { Equipment } from "@/lib/types";
 
-const IMG = "https://images.pexels.com/photos/8108721/pexels-photo-8108721.jpeg?auto=compress&cs=tinysrgb&w=1400";
+const IMG = "/images/equipment/m4-carbine.png";
 const CREDIT = "Wikimedia Commons";
 
 export const firearmsEquipment: Equipment[] = [

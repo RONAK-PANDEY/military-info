@@ -28,12 +28,16 @@ export const china: Country = {
   ],
   overview:
     "The People's Republic of China is an East Asian state with a population exceeding 1.4 billion, the world's largest manufacturing base, extensive domestic infrastructure, a rapidly modernising military establishment, and a central role in global trade and Indo-Pacific geopolitics.",
-  updatedAt: "2026-12-12",
+  updatedAt: "2026-12-16",
   keyMetrics: [
     { label: "Population (est.)", value: "~1.41 billion", year: "2024, National Bureau of Statistics" },
     { label: "Nominal GDP (est.)", value: "~$18.3 trillion", year: "2024, IMF / NBS" },
     { label: "PLAN Battle Force Fleet", value: "~370+ ships & subs", year: "2025–2026, US DoD Report" },
     { label: "Official Defence Budget", value: "~1.67 trillion CNY (~$231B)", year: "2024, NPC Budget Report" },
+    { label: "Active Military Personnel", value: "More than 2 million", year: "2025–2026 estimate" },
+    { label: "Reserve and Militia", value: "Large; exact totals vary", year: "Public and independent estimates" },
+    { label: "Theatre Commands", value: "5", year: "PLA structure, 2016 onward" },
+    { label: "Nuclear Warhead Estimate", value: "Approximately 600", year: "January 2025, SIPRI estimate" },
   ],
   inventory: [
     { category: "Main battle tanks", value: "Approximately 5,500", year: "2025 estimate", source: "IISS Military Balance", sourceUrl: "https://www.iiss.org/publications/the-military-balance/", note: "Public estimates include tanks of several generations and units." },
@@ -41,6 +45,17 @@ export const china: Country = {
     { category: "Naval vessels", value: "More than 370 battle force", year: "2025 estimate", source: "US Department of Defense", sourceUrl: "https://media.defense.gov/", note: "Hulls can differ from commissioned combatant counts." },
     { category: "Nuclear warheads", value: "Approximately 600", year: "January 2025 estimate", source: "SIPRI Yearbook 2025", sourceUrl: "https://www.sipri.org/yearbook", note: "Rapidly changing public estimate; not an official declared stockpile." },
     { category: "Attack helicopters", value: "Approximately 280+", year: "2025 estimate", source: "IISS Military Balance", sourceUrl: "https://www.iiss.org/publications/the-military-balance/", note: "Includes attack and armed utility helicopter types." },
+    { category: "Fighter aircraft", value: "Approximately 2,000+", year: "2025 estimate", source: "US DoD / IISS", sourceUrl: "https://media.defense.gov/", note: "Includes active fighters and variants under broad public classifications." },
+    { category: "Aircraft carriers", value: "3 operating carriers publicly listed", year: "2025–2026", source: "US DoD / PLAN sources", sourceUrl: "https://media.defense.gov/", note: "Includes Liaoning, Shandong and Fujian; exact deployment status changes." },
+    { category: "Ballistic-missile submarines", value: "Approximately 6 Type 094-series SSBNs", year: "2025 estimate", source: "US DoD / IISS", sourceUrl: "https://media.defense.gov/", note: "No public real-time operational-load information." },
+    { category: "Artillery systems", value: "Thousands across tube and rocket artillery", year: "2025 estimate", source: "IISS Military Balance", sourceUrl: "https://www.iiss.org/publications/the-military-balance/", note: "Public counts mix active, reserve and support variants." },
+    { category: "Unmanned aircraft", value: "Large mixed ISR, strike and experimental fleet", year: "2025–2026", source: "US DoD / IISS", sourceUrl: "https://media.defense.gov/", note: "No authoritative consolidated public count across all research and service systems." },
+    { category: "Ballistic missiles", value: "Conventional and nuclear ballistic-missile families across PLARF", year: "2025–2026", source: "US DoD / SIPRI", sourceUrl: "https://media.defense.gov/", note: "Public estimates do not disclose a complete real-time launch-ready inventory." },
+    { category: "Cruise missiles", value: "Air, land and naval cruise-missile programmes; stock totals not public", year: "2025–2026", source: "US DoD / IISS", sourceUrl: "https://media.defense.gov/", note: "Only broad programme categories can be reported safely." },
+    { category: "Strategic bombers", value: "H-6 family; H-20 programme remains under development", year: "2025–2026", source: "US DoD / IISS", sourceUrl: "https://media.defense.gov/", note: "Operational H-20 status should not be inferred from concept reporting." },
+    { category: "Military transport aircraft", value: "Y-20, Y-9 and commercial-derived transport fleets", year: "2025–2026", source: "US DoD / IISS", sourceUrl: "https://media.defense.gov/", note: "Exact airframe totals change and differ by source." },
+    { category: "Surface-to-air missile systems", value: "HQ-9, HQ-16, HQ-17 and other layered systems", year: "2025–2026", source: "IISS / US DoD", sourceUrl: "https://www.iiss.org/publications/the-military-balance/", note: "Launcher and interceptor totals are not uniformly public." },
+    { category: "Logistics and transport", value: "High-speed rail, road, port, airlift and naval sustainment networks", year: "2025–2026", source: "China / independent reporting", sourceUrl: "https://english.www.gov.cn/", note: "The atlas reports capabilities, not real-time mobilisation or cargo status." },
   ],
   serviceBranches: [
     { name: "PLA Ground Force (PLAGF)", role: "Land defence, combined-arms brigades, border security, and territorial operations." },
@@ -137,6 +152,72 @@ export const china: Country = {
       ],
     },
     {
+      title: "Command structure and theatre commands",
+      summary:
+        "The Central Military Commission exercises party-state control, while five theatre commands integrate operational responsibilities across regions.",
+      bullets: [
+        "The CPC Central Military Commission directs the PLA, with the State CMC serving in a parallel constitutional structure",
+        "Eastern, Southern, Western, Northern and Central Theatre Commands coordinate joint operations",
+        "The PLA Army, Navy, Air Force, Rocket Force and newly structured support services operate as service branches",
+        "2024 reforms separated Aerospace, Cyberspace and Information Support from earlier Strategic Support structures",
+      ],
+    },
+    {
+      title: "PLA Ground Force",
+      summary:
+        "The Ground Force combines group armies, mechanised and light brigades, special operations, air-defence and artillery assets.",
+      bullets: [
+        "Large standing ground-force personnel are assigned to border, garrison and theatre-reserve missions",
+        "Western Theatre forces emphasise high-altitude mobility, logistics and integrated air defence",
+        "Eastern and Southern formations focus on coastal, amphibious and island-access contingencies",
+        "Modernisation priorities include rapid mobility, drone reconnaissance and long-range precision fire",
+      ],
+    },
+    {
+      title: "PLAN and maritime security",
+      summary:
+        "The PLA Navy has the world's largest hull count and an expanding carrier, destroyer, submarine and amphibious fleet.",
+      bullets: [
+        "Liaoning and Shandong operate conventional carrier aviation; Fujian adds electromagnetic catapult systems",
+        "Type 055 destroyers, Type 052D destroyers and Type 054A frigates provide blue-water combatants",
+        "Yuan-class, Shang-class and Jin-class submarines cover conventional and nuclear strategic roles",
+        "Coast guard, maritime militia and civilian-state fleets also affect the maritime security picture",
+      ],
+    },
+    {
+      title: "Air, rocket and space forces",
+      summary:
+        "PLAAF aviation, Rocket Force missiles and new aerospace support organisations provide air, strategic and orbital capabilities.",
+      bullets: [
+        "J-20 and J-35 programmes support the drive toward larger stealth-fighter fleets",
+        "Strategic bombers, transport aviation, AEW&C aircraft and tanker programmes continue to expand",
+        "Rocket Force manages conventional and nuclear missile systems, including ballistic and hypersonic families",
+        "Satellite navigation, ISR, communications and anti-satellite capabilities are tied to joint operations",
+      ],
+    },
+    {
+      title: "Cyber, intelligence and information support",
+      summary:
+        "China has combined cyberspace, space, electronic and information functions under specialised military structures.",
+      bullets: [
+        "The Information Support Force provides communications and network-support functions",
+        "Cyberspace Forces manage military cyber defence and network capabilities",
+        "Aerospace Forces include space launch, satellite and orbital-system support",
+        "Civil-military fusion links universities, commercial technology firms and defence research organisations",
+      ],
+    },
+    {
+      title: "Budget, personnel and mobilisation",
+      summary:
+        "The PLA is a large standing force supported by reserve, militia, conscription and a growing defence-industrial system.",
+      bullets: [
+        "Official 2024 defence spending was roughly 1.67 trillion yuan, while independent estimates may be larger",
+        "Active personnel are commonly assessed at more than 2 million across the PLA and armed police",
+        "Militia and reserve institutions provide mobilisation and local support outside active formations",
+        "Domestic shipyards and aerospace groups allow sustained platform production and repair",
+      ],
+    },
+    {
       title: "Defence industry and civil-military fusion",
       summary:
         "Large state-owned defence conglomerates integrate aerospace, shipbuilding, electronics, and dual-use commercial technologies.",
@@ -172,5 +253,10 @@ export const china: Country = {
     { label: "Ministry of Foreign Affairs of China", url: "https://www.mfa.gov.cn/eng/" },
     { label: "National Bureau of Statistics of China", url: "https://www.stats.gov.cn/english/" },
     { label: "CIA World Factbook – China", url: "https://www.cia.gov/the-world-factbook/countries/china/" },
+    { label: "Ministry of National Defense, China", url: "http://eng.mod.gov.cn/" },
+    { label: "National Bureau of Statistics, China", url: "https://www.stats.gov.cn/english/" },
+    { label: "US Department of Defense, China Reports", url: "https://media.defense.gov/" },
+    { label: "IISS Military Balance", url: "https://www.iiss.org/publications/the-military-balance/" },
+    { label: "SIPRI Yearbook", url: "https://www.sipri.org/yearbook" },
   ],
 };

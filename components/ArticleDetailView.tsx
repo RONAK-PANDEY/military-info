@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, ArrowUpRight, Bookmark, CheckCircle2 } from "lucide-react";
 import type { Article } from "@/lib/types";
 import { countries } from "@/lib/data";
@@ -81,7 +82,7 @@ export default function ArticleDetailView({
       </div>
 
       <section className="country-profile-hero">
-        <img src={article.image} alt={article.imageAlt} />
+        <Image src={article.image} alt={article.imageAlt} fill sizes="100vw" priority style={{objectFit:"cover"}} />
         <div className="country-profile-overlay" />
         <div className="country-profile-copy">
           <div className="section-kicker light-kicker">{article.tag}</div>

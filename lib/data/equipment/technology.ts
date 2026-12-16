@@ -1,6 +1,6 @@
 import type { Equipment } from "@/lib/types";
 
-const IMG_TECH = "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1500&q=85";
+const IMG_TECH = "/images/equipment/aesa-phased-array-radar.jpg";
 const CREDIT = "Wikimedia Commons";
 
 export const technologyEquipment: Equipment[] = [

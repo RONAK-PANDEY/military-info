@@ -1,6 +1,6 @@
 import type { Equipment } from "@/lib/types";
 
-const IMG = "https://images.pexels.com/photos/16620332/pexels-photo-16620332.jpeg?auto=compress&cs=tinysrgb&w=1500";
+const IMG = "/images/equipment/f-35-lightning-ii.jpg";
 const CREDIT = "Wikimedia Commons";
 
 export const aircraftEquipment: Equipment[] = [

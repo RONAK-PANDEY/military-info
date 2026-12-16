@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
@@ -48,7 +49,7 @@ export default async function CountryPage({
       </div>
 
       <section className="country-profile-hero">
-        <img src={country.image} alt={`${country.name} landscape`} />
+        <Image src={country.image} alt={`${country.name} landscape`} fill sizes="100vw" priority style={{objectFit:"cover"}} />
         <div className="country-profile-overlay" />
         <div className="country-profile-copy">
           <div className="country-flag-large">{country.flag}</div>
@@ -169,7 +170,7 @@ export default async function CountryPage({
                   <div className="country-gallery-grid">
                     {country.gallery.map((item) => (
                       <figure className="country-gallery-card" key={item.src}>
-                        <img src={item.src} alt={item.alt} />
+                        <Image src={item.src} alt={item.alt} fill sizes="(max-width: 700px) 100vw, 33vw" style={{objectFit:"cover"}} />
                         <figcaption>{item.caption}</figcaption>
                       </figure>
                     ))}

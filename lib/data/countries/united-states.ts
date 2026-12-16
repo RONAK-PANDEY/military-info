@@ -13,12 +13,16 @@ export const unitedStates: Country = {
   neighbours: ["Canada", "Mexico"],
   overview:
     "The United States is a federal constitutional republic spanning continental North America, Alaska, Hawaii, and overseas territories. It combines a highly diversified technology and services economy with global diplomatic alliances, extensive maritime and aerospace reach, and a large research and defence-industrial ecosystem.",
-  updatedAt: "2026-12-12",
+  updatedAt: "2026-12-16",
   keyMetrics: [
     { label: "Population (est.)", value: "~340 million", year: "2024, US Census Bureau" },
     { label: "Nominal GDP (est.)", value: "~$29.2 trillion", year: "2024, IMF / BEA" },
     { label: "Active Military Personnel", value: "~1.30 million", year: "2025–2026, US DoD" },
     { label: "Defence Outlays (FY)", value: "~$886B–$895B", year: "FY2024–2025, US DoD / NDAA" },
+    { label: "Army Active Personnel", value: "Approximately 450,000+", year: "2025 estimate" },
+    { label: "Army Reserve + National Guard", value: "Approximately 460,000", year: "2025 estimate" },
+    { label: "Nuclear Inventory", value: "Approximately 5,177 warheads", year: "January 2025, SIPRI/FAS" },
+    { label: "Aircraft Carriers", value: "11 operational carriers", year: "2025–2026, US Navy" },
   ],
   inventory: [
     { category: "Main battle tanks", value: "Approximately 2,100 operational", year: "2025 estimate", source: "IISS Military Balance", sourceUrl: "https://www.iiss.org/publications/the-military-balance/", note: "US forces also hold additional stored and reserve vehicles." },
@@ -26,6 +30,15 @@ export const unitedStates: Country = {
     { category: "Naval vessels", value: "Approximately 290 battle force", year: "2025", source: "US Naval Vessel Register / Navy", sourceUrl: "https://www.nvr.navy.mil/", note: "Counts commissioned battle-force ships and are revised continuously." },
     { category: "Nuclear warheads", value: "Approximately 5,177 total inventory", year: "January 2025 estimate", source: "Federation of American Scientists / SIPRI", sourceUrl: "https://www.sipri.org/yearbook", note: "Includes deployed and reserve stockpile categories; not a current operational count." },
     { category: "Attack helicopters", value: "Approximately 900+", year: "2025 estimate", source: "IISS Military Balance", sourceUrl: "https://www.iiss.org/publications/the-military-balance/", note: "Includes Army, Navy and Marine Corps types across variants." },
+    { category: "Fighter aircraft", value: "Approximately 1,900+", year: "2025 estimate", source: "US service fact books / IISS", sourceUrl: "https://www.af.mil/About-Us/Fact-Sheets/", note: "Includes multiple services and readiness states." },
+    { category: "Aircraft carriers", value: "11 nuclear aircraft carriers", year: "2025–2026", source: "US Navy", sourceUrl: "https://www.navy.mil/Resources/Fact-Files/", note: "Ten Nimitz-class and one Gerald R. Ford-class carrier publicly listed." },
+    { category: "Ballistic-missile submarines", value: "14 Ohio-class SSBNs", year: "2025–2026", source: "US Navy", sourceUrl: "https://www.navy.mil/Resources/Fact-Files/", note: "Platform count is public; operational missile loadings are not disclosed for real-time use." },
+    { category: "Artillery systems", value: "Thousands across towed, self-propelled and rocket categories", year: "2025 estimate", source: "IISS Military Balance", sourceUrl: "https://www.iiss.org/publications/the-military-balance/", note: "Counts vary between active, stored and reserve systems." },
+    { category: "Unmanned aircraft", value: "Broad mixed fleet; no one authoritative public total", year: "2025–2026", source: "US DoD aviation reports", sourceUrl: "https://www.defense.gov/", note: "Public information spans ISR, strike, combat and experimental systems." },
+    { category: "Strategic bombers", value: "B-1, B-2 and B-52 fleets; B-21 entering service", year: "2025–2026", source: "US Air Force", sourceUrl: "https://www.af.mil/About-Us/Fact-Sheets/", note: "Aircraft availability and nuclear/conventional assignment vary." },
+    { category: "Military transport aircraft", value: "Large C-17, C-130, C-5 and tanker fleets", year: "2025–2026", source: "US Air Force / US Navy", sourceUrl: "https://www.af.mil/About-Us/Fact-Sheets/", note: "Reserve, guard and civilian-contracted capacity are separate categories." },
+    { category: "Surface-to-air missile systems", value: "Patriot, THAAD, NASAMS, SM and Aegis families", year: "2025–2026", source: "US DoD", sourceUrl: "https://www.defense.gov/", note: "Launcher and interceptor totals are not consolidated in one public figure." },
+    { category: "Logistics and transport", value: "Global airlift, sealift, prepositioned stocks and rail networks", year: "2025–2026", source: "US Transportation Command / DoD", sourceUrl: "https://www.ustranscom.mil/", note: "Publicly disclosed categories do not include real-time force movement or readiness." },
   ],
   serviceBranches: [
     { name: "United States Army", role: "Land warfare, ground force readiness, armoured and airborne formations, and expeditionary logistics." },
@@ -124,6 +137,72 @@ export const unitedStates: Country = {
       ],
     },
     {
+      title: "Command structure and unified forces",
+      summary:
+        "The armed forces operate under civilian executive authority through the Department of Defense and geographic or functional Unified Combatant Commands.",
+      bullets: [
+        "The President is Commander-in-Chief; the Secretary of Defense directs the department under civilian authority",
+        "The Chairman of the Joint Chiefs of Staff advises the President, National Security Council and Secretary of Defense",
+        "Geographic commands include Indo-Pacific, European, Central, Africa, Northern and Southern Commands",
+        "CYBERCOM, SPACECOM, STRATCOM and Special Operations Command coordinate functional missions",
+      ],
+    },
+    {
+      title: "Army land forces",
+      summary:
+        "The US Army is organised around divisions, brigade combat teams, sustainment formations and specialised special-operations components.",
+      bullets: [
+        "Active Army strength is roughly 450,000, with National Guard and Army Reserve adding substantial organised reserve capacity",
+        "Armour, Stryker, infantry and airborne units balance heavy and expeditionary deployment roles",
+        "Army Futures Command and combat-development organisations manage C5ISR, robotic vehicles and long-range fires",
+        "Strategic mobility depends on civilian and military sealift, rail and aerial transport networks",
+      ],
+    },
+    {
+      title: "Naval and maritime forces",
+      summary:
+        "The Navy and Marine Corps provide carrier aviation, submarine deterrence, amphibious forces and worldwide maritime presence.",
+      bullets: [
+        "The US Navy maintains 11 nuclear-powered aircraft carriers, carrier-air wings and fleet combatant support",
+        "Virginia, Los Angeles and Ohio/Sentinel submarine programmes serve attack, strike and nuclear-deterrence roles",
+        "Ballistic-missile submarines carry the sea-based leg of the US nuclear triad",
+        "The Coast Guard protects ports, maritime law enforcement, fisheries, Arctic routes and search-and-rescue missions",
+      ],
+    },
+    {
+      title: "Air, space and nuclear forces",
+      summary:
+        "The US Air Force, Space Force and Navy operate air, orbital and strategic capabilities under defence-wide command relationships.",
+      bullets: [
+        "Air Force fleets include F-22, F-35, F-15, B-21/B-52, tankers and intelligence-surveillance-reconnaissance aircraft",
+        "Space Force units operate GPS, missile warning, satellite control and space-domain awareness systems",
+        "The nuclear triad combines ICBMs, ballistic-missile submarines and long-range bombers",
+        "Airmen and Guardians train for GPS interference, orbital congestion, cyber threats and long-duration operations",
+      ],
+    },
+    {
+      title: "Cyber, intelligence and special operations",
+      summary:
+        "Civilian intelligence agencies, military intelligence and Cyber Command support warning, targeting, defence and national decision-making.",
+      bullets: [
+        "Cyber Command defends defence networks and conducts authorised offensive and operational support missions",
+        "The Intelligence Community includes civilian and military agencies sharing reporting within statutory oversight",
+        "Special Operations Command provides low-signature forces for approved missions, rescue, deterrence and partner support",
+        "Congressional committees, inspectors general and courts provide major legal and oversight mechanisms",
+      ],
+    },
+    {
+      title: "Budget, reserves and sustainment",
+      summary:
+        "Defence funding supports personnel, readiness, acquisition, operations, research and a large reserve-and-contractor ecosystem.",
+      bullets: [
+        "The FY2024–2025 defence budget exceeds $880 billion across base, supplemental and nuclear-related accounts",
+        "National Guard and reserve components support mobilisation, disaster response and international missions",
+        "Shipyards, depots, munitions plants and commercial suppliers provide major industrial-base capacity",
+        "Modernisation includes Columbia and Sentinel, B-21, NGAD, DDG(X), SSN(X), CCA and next-generation networks",
+      ],
+    },
+    {
       title: "Defence industry, R&D and procurement",
       summary:
         "A large public-private defence-industrial ecosystem combining prime aerospace/naval contractors with DARPA and emerging commercial-tech firms.",
@@ -159,5 +238,11 @@ export const unitedStates: Country = {
     { label: "US Department of Defense", url: "https://www.defense.gov/" },
     { label: "US Census Bureau", url: "https://www.census.gov/" },
     { label: "CIA World Factbook – United States", url: "https://www.cia.gov/the-world-factbook/countries/united-states/" },
+    { label: "US Navy Fact Files", url: "https://www.navy.mil/Resources/Fact-Files/" },
+    { label: "US Air Force Fact Sheets", url: "https://www.af.mil/About-Us/Fact-Sheets/" },
+    { label: "US Army", url: "https://www.army.mil/" },
+    { label: "US Coast Guard", url: "https://www.uscg.mil/" },
+    { label: "IISS Military Balance", url: "https://www.iiss.org/publications/the-military-balance/" },
+    { label: "SIPRI Yearbook", url: "https://www.sipri.org/yearbook" },
   ],
 };

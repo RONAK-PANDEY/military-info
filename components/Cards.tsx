@@ -19,11 +19,11 @@ export function CountryCard({ country }: { country: Country }) {
 
 export function ScenarioCard({ scenario }: { scenario: Scenario }) {
   return <Link href={`/simulation/${scenario.slug}`} className="atlas-card scenario-card">
-    <div className="card-image-wrap"><img src={scenario.image} alt={`${scenario.title} simulation`} loading="lazy"/><span className="card-category">Interactive simulation</span></div>
+    <div className="card-image-wrap"><Image src={scenario.image} alt={`${scenario.title} simulation`} fill sizes="(max-width: 700px) 50vw, 33vw" style={{objectFit:"cover"}}/><span className="card-category">Interactive simulation</span></div>
     <div className="card-body"><div className="country-sub"><Shield size={13}/>{scenario.category}</div><h3>{scenario.title}</h3><p>{scenario.summary}</p><div className="card-meta"><span><Clock3 size={13}/>{scenario.duration} · {scenario.difficulty}</span><ArrowUpRight size={15}/></div></div>
   </Link>;
 }
 
 export function ImageTile({ image, title, desc, href }: { image: string; title: string; desc: string; href: string }) {
-  return <Link href={href} className="image-tile"><img src={image} alt="" loading="lazy"/><div className="image-tile-shade"/><div className="image-tile-text"><span>{desc}</span><h3>{title}</h3><ArrowUpRight size={17}/></div></Link>;
+  return <Link href={href} className="image-tile"><Image src={image} alt="" fill sizes="(max-width: 700px) 100vw, 33vw" style={{objectFit:"cover"}}/><div className="image-tile-shade"/><div className="image-tile-text"><span>{desc}</span><h3>{title}</h3><ArrowUpRight size={17}/></div></Link>;
 }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { ArrowUpRight, BookOpen, CalendarRange, Landmark } from "lucide-react";
 import { articles } from "@/lib/data";
@@ -52,7 +53,7 @@ export default function HistoryPage() {
           {historyArticles.map((article) => (
             <Link href={`/history/${article.slug}`} className="equipment-card" key={article.slug}>
               <div className="card-media">
-                <img src={article.image} alt={article.imageAlt} />
+                <Image src={article.image} alt={article.imageAlt} fill sizes="(max-width: 700px) 100vw, 33vw" style={{objectFit:"cover"}} />
                 <span className="card-badge">{article.readTime}</span>
               </div>
               <div className="card-body">

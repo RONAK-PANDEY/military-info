@@ -1,13 +1,16 @@
-# Global Defence Atlas — V2 Growth Roadmap
+# Global Defence Atlas — Maintenance Roadmap
 
-## 1. Automated Testing & Data Integrity Checks
-- Add **Vitest** (or Node's built-in `node:test`) to validate that every `slug` in `lib/data/equipment/*.ts`, `lib/data/articles.ts`, and `lib/data/countries/*.ts` is unique and that all `related` / `relatedCountries` references resolve.
-- Add **Playwright** smoke tests for `/`, `/explore`, `/countries`, `/country/russia`, and `/equipment/[slug]` navigation.
+## 1. Data integrity
+- Continue validating unique slugs across equipment, articles, scenarios and countries.
+- Resolve every equipment relationship and article country reference.
+- Review reporting-year fields on each country inventory update.
 
-## 2. Dedicated Visuals & Media Pipeline
-- Generate and wire the remaining flagship visuals (`b-21-raider.jpg`, `operation-sindoor.jpg`) into `public/images/` once image-generation quota resets.
-- Migrate `<img>` tags on high-traffic cards to `next/image` with explicit `sizes` for automatic WebP/AVIF optimization.
+## 2. Media integrity
+- Keep high-impact visuals local and source-attributed.
+- Confirm exact subject matches where equipment variants have similar silhouettes.
+- Run image dimension, license and missing-file checks during every content release.
 
-## 3. Interactive Comparison & Live Search
-- Expand the country comparison panel on `/countries` to support side-by-side defence & unmanned-systems metrics across India, USA, China, and Russia.
-- Add instant keyboard-accessible search (`/` shortcut) in the header that surfaces matching operations, geopolitics briefs, and equipment.
+## 3. Long-term maintenance
+- Rotate time-sensitive country budgets, personnel, fleet and inventory estimates.
+- Extend the existing four-country profiles before creating new country profiles.
+- Preserve local TypeScript/CMS-free operation unless an editor workflow becomes necessary.

@@ -1,7 +1,7 @@
 import type { Equipment } from "@/lib/types";
 
-const IMG_SHIP = "https://images.pexels.com/photos/31301873/pexels-photo-31301873.jpeg?auto=compress&cs=tinysrgb&w=1500";
-const IMG_SUB = "https://images.pexels.com/photos/39824898/pexels-photo-39824898.jpeg?auto=compress&cs=tinysrgb&w=1500";
+const IMG_SHIP = "/images/equipment/gerald-r-ford-carrier.jpg";
+const IMG_SUB = "/images/equipment/submarine.jpg";
 const CREDIT = "Wikimedia Commons";
 
 export const navalEquipment: Equipment[] = [

@@ -1,7 +1,7 @@
 import type { Equipment } from "@/lib/types";
 
-const IMG_UAV = "https://images.pexels.com/photos/35846432/pexels-photo-35846432.jpeg?auto=compress&cs=tinysrgb&w=1400";
-const IMG_UGV = "https://images.pexels.com/photos/8566565/pexels-photo-8566565.jpeg?auto=compress&cs=tinysrgb&w=1400";
+const IMG_UAV = "/images/equipment/mq-9-reaper.jpg";
+const IMG_UGV = "/images/equipment/military-ground-robot.jpg";
 const CREDIT = "Wikimedia Commons";
 
 export const unmannedEquipment: Equipment[] = [

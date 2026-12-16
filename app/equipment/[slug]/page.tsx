@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, CalendarDays, Camera, Globe2, Ruler, ShieldCheck } from "lucide-react";
@@ -52,7 +53,7 @@ export default async function EquipmentPage({
 
       <section className="object-hero">
         <div className="object-hero-image">
-          <img src={item.image} alt={item.imageAlt} />
+          <Image src={item.image} alt={item.imageAlt} fill sizes="(max-width: 920px) 100vw, 55vw" priority style={{objectFit:"cover"}} />
           <div className="object-image-gradient" />
           <span className="image-caption">
             <Camera size={13} />

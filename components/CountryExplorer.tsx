@@ -45,6 +45,9 @@ export default function CountryExplorer() {
   const a = countries.find((c) => c.slug === first) || countries[0];
   const b = countries.find((c) => c.slug === second) || countries[1] || countries[0];
   const c = countries.find((c) => c.slug === third) || countries[2] || countries[0];
+  const inventoryCategories = Array.from(
+    new Set(countries.flatMap((country) => country.inventory?.map((item) => item.category) || []))
+  );
 
   return (
     <>
@@ -154,7 +157,7 @@ export default function CountryExplorer() {
               `${b.neighbours.length} (${b.neighbours.slice(0, 4).join(", ")}${b.neighbours.length > 4 ? "…" : ""})`,
               `${c.neighbours.length} (${c.neighbours.slice(0, 4).join(", ")}${c.neighbours.length > 4 ? "…" : ""})`,
             ],
-            ...["Main battle tanks", "Combat aircraft", "Naval vessels", "Nuclear warheads"].map((category) => [
+            ...inventoryCategories.map((category) => [
               category,
               a.inventory?.find((item) => item.category === category)?.value || "See profile",
               b.inventory?.find((item) => item.category === category)?.value || "See profile",

@@ -34,7 +34,24 @@ export type CountryMetric = {
 };
 
 export type CountryInventoryItem = {
-  category: "Main battle tanks" | "Combat aircraft" | "Naval vessels" | "Nuclear warheads" | "Attack helicopters" | "Artillery systems" | "Unmanned aircraft";
+  category:
+    | "Main battle tanks"
+    | "Combat aircraft"
+    | "Fighter aircraft"
+    | "Aircraft carriers"
+    | "Naval vessels"
+    | "Nuclear warheads"
+    | "Ballistic missiles"
+    | "Cruise missiles"
+    | "Ballistic-missile submarines"
+    | "Strategic bombers"
+    | "Military transport aircraft"
+    | "Surface-to-air missile systems"
+    | "Logistics and transport"
+    | "Attack helicopters"
+    | "Artillery systems"
+    | "Unmanned aircraft"
+    | "Paramilitary personnel";
   value: string;
   year: string;
   source: string;

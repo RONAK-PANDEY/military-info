@@ -56,15 +56,15 @@ npm run start
 - Four interactive educational crisis simulations
 - Atlas AI chat route using the official `@google/genai` SDK
 - Last site build date and individual content update dates
-- Local starter content in `lib/data.ts`
+- Local authored reference content in `lib/data.ts`
 
 ## Content and update dates
 
-The application includes working pages and interactive features across all major modules, with a starter dataset (currently a small set of country and equipment profiles). It is not a fully populated inventory of every item or every country. Expand and verify records in `lib/data.ts` using `CONTENT_GUIDE.md`. For each record, update its `updatedAt` date. The footer shows the current site build date, while profile pages show their own content update date. Do not present estimates as confirmed figures: include a source and reporting date.
+The application includes working pages and interactive features across all major modules. Country coverage is intentionally limited to four fully authored profiles: India, United States, China and Russian Federation. Equipment and article records are maintained in `lib/data.ts` and split data modules. Expand and verify records using `CONTENT_GUIDE.md`. Update each record's `updatedAt` date after material revisions. Do not present estimates as confirmed figures: include a source and reporting date.
 
 ## Images and licensing
 
-The starter UI uses a small set of externally hosted illustrative photographs from Pexels. Check each photographer's page and the Pexels licence before production reuse. Each image credit/source is recorded alongside the sample content where available. Replace or extend these with verified public-domain or properly licensed photographs. Never assume an image found through a search engine is free to reuse.
+The UI uses local equipment and country images with the existing attribution pipeline. Equipment entries receive exact local paths and source metadata from `lib/data/equipment/image-manifest.ts`. Never assume an image found through a search engine is free to reuse.
 
 ## Gemini privacy and free-tier notes
 

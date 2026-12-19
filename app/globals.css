@@ -117,6 +117,8 @@
 .quiz-btn{text-align:left;padding:8px 11px;border-radius:6px;border:1px solid var(--line);background:#fff;font-size:12px;cursor:pointer}
 .quiz-btn.correct{border-color:#2d8468;background:#e8f5ef;color:#164d3b}
 .quiz-btn.wrong{border-color:#b2473e;background:#fbeceb;color:#6c1d17}
+.quiz-explanation.correct{color:#164d3b}
+.quiz-explanation.incorrect{color:#6c1d17}
 @media(max-width:700px){.compare-selects.three-col,.compare-grid.three-col,.country-metrics-grid,.country-gallery-grid,.branch-grid,.lesson-grid{grid-template-columns:1fr}.compare-row.three-col{grid-template-columns:1fr;gap:6px}}
 
 /* Atlas overview and refined learning states */
@@ -384,3 +386,97 @@ html[data-theme="dark"] .secondary-button{background:transparent;border-color:va
 .history-hero:before{background-image:linear-gradient(90deg,rgba(12,30,49,.97),rgba(12,30,49,.82) 65%,rgba(12,30,49,.45)),url('/images/equipment/m1-abrams.jpg')}
 .future-hero:before{background-image:linear-gradient(90deg,rgba(12,30,49,.97),rgba(12,30,49,.82) 65%,rgba(12,30,49,.45)),url('/images/equipment/military-ground-robot.jpg')}
 .learning-hero:before{background-image:linear-gradient(90deg,rgba(12,30,49,.97),rgba(12,30,49,.82) 65%,rgba(12,30,49,.45)),url('/images/equipment/gaganyaan-space.webp')}
+
+html[data-theme="dark"] .desktop-nav a,
+html[data-theme="dark"] .mobile-nav>a{color:var(--muted)}
+html[data-theme="dark"] .desktop-nav a:hover,
+html[data-theme="dark"] .desktop-nav a.active{color:var(--ink)}
+html[data-theme="dark"] .section-kicker:not(.light-kicker){color:#e2a295}
+html[data-theme="dark"] .intro-copy p,
+html[data-theme="dark"] .card-body p,
+html[data-theme="dark"] .card-meta,
+html[data-theme="dark"] .atlas-stat span,
+html[data-theme="dark"] .page-hero p,
+html[data-theme="dark"] .micro-note{color:var(--muted)}
+html[data-theme="dark"] .intro-lead h2 span,
+html[data-theme="dark"] .country-sub{color:var(--accent)}
+html[data-theme="dark"] .updated-tag{background:#142234;color:var(--muted)}
+html[data-theme="dark"] .skip-link{color:#17232c}
+html[data-theme="dark"] .split-feature-copy>p,
+html[data-theme="dark"] .whats-new-card-meta{color:var(--muted)}
+html[data-theme="dark"] .whats-new-card-link{color:var(--accent)}
+html[data-theme="dark"] .world-map-panel{background:#2a2722}
+html[data-theme="dark"] .world-map-top p,
+html[data-theme="dark"] .map-current small,
+html[data-theme="dark"] .world-map-bottom small{color:var(--muted)}
+html[data-theme="dark"] .map-current,
+html[data-theme="dark"] .map-hover-pill,
+html[data-theme="dark"] .map-focus-btn:not(.active){background:#142234;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .map-focus-btn:not(.active):hover{background:#1b2b3d;border-color:#607487}
+html[data-theme="dark"] .world-map-bottom a{color:var(--accent)}
+html[data-theme="dark"] .country-facts-row,
+html[data-theme="dark"] .scenario-intro,
+html[data-theme="dark"] .simulation-player{background:#2a2722;border-color:var(--line)}
+html[data-theme="dark"] .country-facts-row span,
+html[data-theme="dark"] .country-section-main>p,
+html[data-theme="dark"] .country-section-main ul,
+html[data-theme="dark"] .country-metric-card small,
+html[data-theme="dark"] .country-metric-card span,
+html[data-theme="dark"] .country-gallery-card figcaption,
+html[data-theme="dark"] .sidebar-card small,
+html[data-theme="dark"] .muted-sidebar p,
+html[data-theme="dark"] .fact-card span,
+html[data-theme="dark"] .content-panel>p,
+html[data-theme="dark"] .spec-table>div span,
+html[data-theme="dark"] .timeline-row span,
+html[data-theme="dark"] .source-list a,
+html[data-theme="dark"] .scenario-intro>p,
+html[data-theme="dark"] .sim-player-head p,
+html[data-theme="dark"] .indicator-head,
+html[data-theme="dark"] .decision-context p,
+html[data-theme="dark"] .option-copy small,
+html[data-theme="dark"] .sim-outcome>p,
+html[data-theme="dark"] .decision-log p,
+html[data-theme="dark"] .debrief-box p,
+html[data-theme="dark"] .lesson-key-points{color:var(--muted)}
+html[data-theme="dark"] .country-metric-card strong,
+html[data-theme="dark"] .fact-card strong,
+html[data-theme="dark"] .spec-table>div strong{color:var(--ink)}
+html[data-theme="dark"] .country-section-card,
+html[data-theme="dark"] .country-gallery-card,
+html[data-theme="dark"] .fact-card,
+html[data-theme="dark"] .sim-indicators .indicator-card,
+html[data-theme="dark"] .outcome-summary,
+html[data-theme="dark"] .debrief-box{background:#142234;border-color:var(--line)}
+html[data-theme="dark"] .country-sidebar .muted-sidebar,
+html[data-theme="dark"] .context-note,
+html[data-theme="dark"] .tag-list span,
+html[data-theme="dark"] .scenario-objectives span,
+html[data-theme="dark"] .decision-log>span{background:#142234;color:var(--muted)}
+html[data-theme="dark"] .sidebar-link,
+html[data-theme="dark"] .muted-sidebar a,
+html[data-theme="dark"] .context-note svg{color:var(--accent)}
+html[data-theme="dark"] .sidebar-link,
+html[data-theme="dark"] .scenario-objectives,
+html[data-theme="dark"] .decision-area,
+html[data-theme="dark"] .sim-outcome,
+html[data-theme="dark"] .decision-log{border-color:var(--line)}
+html[data-theme="dark"] .context-note{border-color:var(--line)}
+html[data-theme="dark"] .tag-list span,
+html[data-theme="dark"] .scenario-objectives span{color:var(--muted)}
+html[data-theme="dark"] .sim-step{background:#442f32;color:var(--accent)}
+html[data-theme="dark"] .context-label{color:var(--accent)}
+html[data-theme="dark"] .decision-option,
+html[data-theme="dark"] .quiz-btn:not(.correct):not(.wrong){background:#142234;border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] .quiz-explanation.correct{color:#a7e4c4}
+html[data-theme="dark"] .quiz-explanation.incorrect{color:#f3b1a7}
+html[data-theme="dark"] .decision-option:hover{background:#1b2b3d;border-color:#607487}
+html[data-theme="dark"] .option-letter{background:#442f32;color:var(--accent)}
+html[data-theme="dark"] .decision-option>svg{color:var(--accent)}
+html[data-theme="dark"] .indicator-track{background:#3a4855}
+html[data-theme="dark"] .decision-log>span{color:var(--muted)}
+html[data-theme="dark"] .simulation-principles>div{background:#2a2722;border-color:var(--line);color:var(--accent)}
+html[data-theme="dark"] .simulation-principles p{color:var(--muted)}
+html[data-theme="dark"] .detail-topline{color:var(--muted);border-bottom-color:var(--line)}
+html[data-theme="dark"] .detail-topline a{color:var(--ink)}
+.card-badge{position:absolute;top:12px;right:12px;padding:5px 8px;border-radius:5px;background:rgba(15,34,54,.88);color:white;font-size:9px;font-weight:700;letter-spacing:.04em}

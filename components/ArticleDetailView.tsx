@@ -82,7 +82,7 @@ export default function ArticleDetailView({
       </div>
 
       <section className="country-profile-hero">
-        <Image src={article.image} alt={article.imageAlt} fill sizes="100vw" priority style={{objectFit:"cover"}} />
+        <Image src={article.image} alt={article.imageAlt} fill sizes="100vw" preload style={{objectFit:"cover"}} />
         <div className="country-profile-overlay" />
         <div className="country-profile-copy">
           <div className="section-kicker light-kicker">{article.tag}</div>

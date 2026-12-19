@@ -32,7 +32,7 @@ export default function HomePage() {
               src={featuredCarrierImage}
               alt=""
               fill
-              priority
+              preload
               sizes="100vw"
               className="hero-backdrop-image"
             />

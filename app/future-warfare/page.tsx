@@ -50,10 +50,10 @@ export default function FutureWarfarePage() {
         </div>
 
         <div className="card-grid" style={{ marginBottom: 42 }}>
-          {futureArticles.map((article) => (
-            <Link href={`/future-warfare/${article.slug}`} className="equipment-card" key={article.slug}>
-              <div className="card-media">
-                <Image src={article.image} alt={article.imageAlt} fill sizes="(max-width: 700px) 100vw, 33vw" style={{objectFit:"cover"}} />
+          {futureArticles.map((article, index) => (
+            <Link href={`/future-warfare/${article.slug}`} className="atlas-card equipment-card" key={article.slug}>
+              <div className="card-image-wrap">
+                <Image src={article.image} alt={article.imageAlt} fill sizes="(max-width: 700px) 100vw, 33vw" loading={index === 0 ? "eager" : "lazy"} style={{objectFit:"cover"}} />
                 <span className="card-badge">{article.readTime}</span>
               </div>
               <div className="card-body">

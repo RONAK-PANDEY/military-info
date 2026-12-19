@@ -51,7 +51,7 @@ export default async function CountryPage({
       </div>
 
       <section className="country-profile-hero">
-        <Image src={country.image} alt={imageAlt} fill sizes="100vw" priority style={{objectFit:"cover"}} />
+        <Image src={country.image} alt={imageAlt} fill sizes="100vw" preload style={{objectFit:"cover"}} />
         <div className="country-profile-overlay" />
         <div className="country-profile-copy">
           <div className="country-flag-large">{country.flag}</div>

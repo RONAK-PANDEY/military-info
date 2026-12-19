@@ -9,7 +9,15 @@ echo.
 
 where node >nul 2>nul
 if errorlevel 1 (
-  echo Node.js 22 or newer is required.
+  echo Node.js 20.9.0 or newer is required.
+  echo Install it from https://nodejs.org/ and run this file again.
+  pause
+  exit /b 1
+)
+
+node -e "const [major,minor]=process.versions.node.split('.').map(Number);process.exit(major>20||(major===20&&minor>=9)?0:1)"
+if errorlevel 1 (
+  echo Node.js 20.9.0 or newer is required.
   echo Install it from https://nodejs.org/ and run this file again.
   pause
   exit /b 1

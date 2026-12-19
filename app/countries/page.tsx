@@ -21,7 +21,7 @@ export default function CountriesPage() {
             src="/images/countries/india-vikramaditya.jpg"
             alt=""
             fill
-            priority
+            preload
             sizes="100vw"
           />
         </div>

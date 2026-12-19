@@ -3,9 +3,9 @@ import Image from "next/image";
 import { ArrowUpRight, MapPin, Shield, Clock3, ImageIcon } from "lucide-react";
 import type { Country, Equipment, Scenario } from "@/lib/data";
 
-export function EquipmentCard({ item }: { item: Equipment }) {
+export function EquipmentCard({ item, eager = false }: { item: Equipment; eager?: boolean }) {
   return <Link href={`/equipment/${item.slug}`} className="atlas-card equipment-card">
-    <div className="card-image-wrap"><Image src={item.image} alt={item.imageAlt} fill sizes="(max-width: 700px) 50vw, 33vw" style={{ objectFit: "cover" }}/><span className="card-category">{item.category}</span></div>
+    <div className="card-image-wrap"><Image src={item.image} alt={item.imageAlt} fill sizes="(max-width: 700px) 50vw, 33vw" loading={eager ? "eager" : "lazy"} style={{ objectFit: "cover" }}/><span className="card-category">{item.category}</span></div>
     <div className="card-body"><h3>{item.name}</h3><p>{item.description}</p><div className="card-meta"><span>{item.origin}</span><span><ArrowUpRight size={15}/></span></div></div>
   </Link>;
 }

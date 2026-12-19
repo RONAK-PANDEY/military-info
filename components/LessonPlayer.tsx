@@ -58,7 +58,7 @@ export default function LessonPlayer({ lessons }: { lessons: Lesson[] }) {
                 </p>
               ))}
               {lesson.keyPoints.length > 0 && (
-                <ul style={{ paddingLeft: 18, fontSize: 12, color: "#4d5c6c", marginBottom: 10 }}>
+                <ul className="lesson-key-points" style={{ paddingLeft: 18, fontSize: 12, marginBottom: 10 }}>
                   {lesson.keyPoints.map((kp) => (
                     <li key={kp}>{kp}</li>
                   ))}
@@ -100,10 +100,10 @@ export default function LessonPlayer({ lessons }: { lessons: Lesson[] }) {
                 </div>
                 {isAnswered && (
                   <p
+                    className={`quiz-explanation ${isCorrect ? "correct" : "incorrect"}`}
                     style={{
                       fontSize: 11,
                       marginTop: 8,
-                      color: isCorrect ? "#164d3b" : "#6c1d17",
                       display: "flex",
                       alignItems: "center",
                       gap: 6,

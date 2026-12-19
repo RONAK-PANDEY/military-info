@@ -53,7 +53,7 @@ export default async function EquipmentPage({
 
       <section className="object-hero">
         <div className="object-hero-image">
-          <Image src={item.image} alt={item.imageAlt} fill sizes="(max-width: 920px) 100vw, 55vw" priority style={{objectFit:"cover"}} />
+          <Image src={item.image} alt={item.imageAlt} fill sizes="(max-width: 920px) 100vw, 55vw" preload style={{objectFit:"cover"}} />
           <div className="object-image-gradient" />
           <span className="image-caption">
             <Camera size={13} />

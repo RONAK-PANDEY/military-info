@@ -268,8 +268,8 @@ export default function ExploreBrowser({
             </div>
           </div>
           <div className="card-grid">
-            {pagedEquipment.map((item) => (
-              <EquipmentCard item={item} key={item.slug} />
+            {pagedEquipment.map((item, index) => (
+              <EquipmentCard item={item} key={item.slug} eager={index === 0} />
             ))}
           </div>
           {hasMore && (
